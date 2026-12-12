@@ -1,0 +1,351 @@
+{
+  "n_steps": 12,
+  "norm_scale": [
+    7.419972,
+    1.907201,
+    7.264542,
+    1.730875,
+    1.154009,
+    0.574583,
+    6.448634
+  ],
+  "overall": {
+    "count": 12,
+    "std_mse": 0.567705,
+    "std_mae": 0.537295,
+    "raw_mae": 2.273,
+    "raw_rmse": 4.3092,
+    "raw_mse": 18.5691,
+    "dir_acc": 0.7259,
+    "bias_std": 0.0297,
+    "buckets": {
+      "near": {
+        "std_mse": 0.449264,
+        "std_mae": 0.477981,
+        "raw_mae": 1.9333,
+        "dir_acc": 0.6962
+      },
+      "mid": {
+        "std_mse": 0.542976,
+        "std_mae": 0.5246,
+        "raw_mae": 2.2644,
+        "dir_acc": 0.7401
+      },
+      "far": {
+        "std_mse": 0.63929,
+        "std_mae": 0.573299,
+        "raw_mae": 2.4471,
+        "dir_acc": 0.7338
+      }
+    }
+  },
+  "phases": {
+    "early": {
+      "count": 4,
+      "std_mse": 0.530205,
+      "std_mae": 0.507686,
+      "raw_mae": 2.0312,
+      "raw_rmse": 3.9958,
+      "raw_mse": 15.9664,
+      "dir_acc": 0.7891,
+      "bias_std": 0.1485,
+      "buckets": {
+        "near": {
+          "std_mse": 0.419587,
+          "std_mae": 0.473816,
+          "raw_mae": 1.7136,
+          "dir_acc": 0.7002
+        },
+        "mid": {
+          "std_mse": 0.382314,
+          "std_mae": 0.430437,
+          "raw_mae": 1.7621,
+          "dir_acc": 0.8051
+        },
+        "far": {
+          "std_mse": 0.659461,
+          "std_mae": 0.563246,
+          "raw_mae": 2.3245,
+          "dir_acc": 0.8255
+        }
+      }
+    },
+    "mid": {
+      "count": 4,
+      "std_mse": 0.734861,
+      "std_mae": 0.595692,
+      "raw_mae": 2.6156,
+      "raw_rmse": 5.0876,
+      "raw_mse": 25.8839,
+      "dir_acc": 0.6611,
+      "bias_std": -0.0399,
+      "buckets": {
+        "near": {
+          "std_mse": 0.459102,
+          "std_mae": 0.462497,
+          "raw_mae": 1.9086,
+          "dir_acc": 0.6562
+        },
+        "mid": {
+          "std_mse": 0.75887,
+          "std_mae": 0.608443,
+          "raw_mae": 2.715,
+          "dir_acc": 0.6629
+        },
+        "far": {
+          "std_mse": 0.860736,
+          "std_mae": 0.655913,
+          "raw_mae": 2.9194,
+          "dir_acc": 0.6625
+        }
+      }
+    },
+    "late": {
+      "count": 4,
+      "std_mse": 0.438049,
+      "std_mae": 0.508506,
+      "raw_mae": 2.1721,
+      "raw_rmse": 3.7225,
+      "raw_mse": 13.857,
+      "dir_acc": 0.7277,
+      "bias_std": -0.0195,
+      "buckets": {
+        "near": {
+          "std_mse": 0.469102,
+          "std_mae": 0.49763,
+          "raw_mae": 2.1777,
+          "dir_acc": 0.7321
+        },
+        "mid": {
+          "std_mse": 0.487744,
+          "std_mae": 0.534919,
+          "raw_mae": 2.3163,
+          "dir_acc": 0.7522
+        },
+        "far": {
+          "std_mse": 0.397675,
+          "std_mae": 0.500737,
+          "raw_mae": 2.0974,
+          "dir_acc": 0.7132
+        }
+      }
+    }
+  },
+  "evolution_summary": {
+    "accepted_versions": [
+      "v0",
+      "v1a",
+      "v3",
+      "v4"
+    ],
+    "n_accepted": 3,
+    "final_selected_version": "v4",
+    "final_causal_backtest_scores": {
+      "v0": 6.59906,
+      "v1a": 0.931136,
+      "v3": 0.978526,
+      "v4": 0.908856
+    },
+    "archive": [
+      {
+        "step": 1,
+        "candidate_id": "v1a",
+        "mode": "refine",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 3.273722,
+        "cand_fitness": 0.196416,
+        "hypothesis": "Replace bootstrap with a parametric generative model that decomposes each channel into a smooth trend (random-walk / OU baseline with random offset), a seasonal component at p1 and p2 with per-window random phase and amplitude, and small AR",
+        "error": null
+      },
+      {
+        "step": 1,
+        "candidate_id": "v1b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 3.273722,
+        "cand_fitness": 0.775692,
+        "hypothesis": "Replace bootstrap with a fully parametric, per-window i.i.d. generative model: a smooth low-rank latent (shared across channels) driving per-channel AR(1)-style colored noise plus explicit p1/p2 sinusoids with per-window random phase/amplit",
+        "error": null
+      },
+      {
+        "step": 2,
+        "candidate_id": "v2a",
+        "mode": "refine",
+        "status": "ERROR",
+        "incumbent_fitness": 0.31801,
+        "cand_fitness": null,
+        "hypothesis": "Replace the deterministic sinusoid + smoothed RW with a per-channel stochastic seasonal process (random-phase sinusoid whose amplitude is drawn from the empirical p1-correlation strength, plus a slow OU baseline with realistic ac1) and a sh",
+        "error": "repair_failed: ValueError: input operand has more dimensions than allowed by the axis remapping (initial: ValueError: Expected shape (64, 528, 7), got (1, 1, 64, 528, 7))"
+      },
+      {
+        "step": 2,
+        "candidate_id": "v2b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.31801,
+        "cand_fitness": 0.829897,
+        "hypothesis": "Replace the sinusoid+AR template with a *residual-bootstrap + low-rank cross-channel latent* generator: sample real residual blocks from `history_norm` (preserving realistic ACF/PSD/p1 structure and cross-channel correlations), then overlay",
+        "error": null
+      },
+      {
+        "step": 3,
+        "candidate_id": "v3",
+        "mode": "refine",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 0.637055,
+        "cand_fitness": 0.619437,
+        "hypothesis": "Replace the fixed-φ AR(1) + independent-channel sinusoids with (a) a shared low-rank latent driving cross-channel correlation, (b) per-channel AR(2) colored noise whose φ is fit to each channel's real ac1/ac_p1 so high-frequency structure m",
+        "error": null
+      },
+      {
+        "step": 4,
+        "candidate_id": "v4",
+        "mode": "refine",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 0.890417,
+        "cand_fitness": 0.740314,
+        "hypothesis": "Fit per-channel AR(2) coefficients from the visible history's autocorrelation at lags 1 and p1 (so channels with weak p1 seasonality get weak sinusoids and stronger colored noise), drive cross-channel correlation through a shared low-rank l",
+        "error": null
+      },
+      {
+        "step": 5,
+        "candidate_id": "v5",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.645412,
+        "cand_fitness": 0.645412,
+        "hypothesis": "Generate each window as a *single continuous trajectory* drawn from a per-channel AR(2)+seasonal process whose coefficients are fit to the real ACF at lags 1, 2, and p1 (so p1 sign/strength is preserved), with a shared low-rank latent for c",
+        "error": null
+      },
+      {
+        "step": 6,
+        "candidate_id": "v6",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.628885,
+        "cand_fitness": 0.849602,
+        "hypothesis": "Fit per-channel AR(2) coefficients directly from the real ACF at lags 1 and p1 (so p1 sign/strength is inherited from the data rather than forced by sinusoids), keep a shared low-rank latent for cross-channel correlation, and add a *separat",
+        "error": null
+      },
+      {
+        "step": 7,
+        "candidate_id": "v7a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.668211,
+        "cand_fitness": 1.05259,
+        "hypothesis": "Generate each window as a single continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), driven by a shared low-rank cross-",
+        "error": null
+      },
+      {
+        "step": 7,
+        "candidate_id": "v7b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.668211,
+        "cand_fitness": 0.986756,
+        "hypothesis": "Replace the additive sinusoid+AR+OU template with a *spectral synthesis* design: estimate each channel's full PSD and cross-channel coherence from `history_norm`, then generate windows by inverse-FFT of a shared random-phase latent filtered",
+        "error": null
+      },
+      {
+        "step": 8,
+        "candidate_id": "v8a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.77414,
+        "cand_fitness": 0.797949,
+        "hypothesis": "Generate each window as a single continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), driven by a shared low-rank cross-",
+        "error": null
+      },
+      {
+        "step": 8,
+        "candidate_id": "v8b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.77414,
+        "cand_fitness": 1.610165,
+        "hypothesis": "Replace the additive sinusoid+AR+OU template with a **spectral synthesis** design: estimate each channel's full PSD and cross-channel coherence from `history_norm`, then generate windows by inverse-FFT of a shared random-phase latent filter",
+        "error": null
+      },
+      {
+        "step": 9,
+        "candidate_id": "v9a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.809876,
+        "cand_fitness": 0.809876,
+        "hypothesis": "Generate each window as one continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), driven by a shared low-rank cross-chann",
+        "error": null
+      },
+      {
+        "step": 9,
+        "candidate_id": "v9b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.809876,
+        "cand_fitness": 1.46824,
+        "hypothesis": "Replace the additive template with a **residual-bootstrap + per-window random-phase spectral warp**: sample real contiguous residual blocks from `history_norm` (preserving true ACF/PSD/p1 sign/cross-channel correlation), then apply per-wind",
+        "error": null
+      },
+      {
+        "step": 10,
+        "candidate_id": "v10a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.817527,
+        "cand_fitness": 1.213937,
+        "hypothesis": "Generate each window as one continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited rather than forced by sinusoids), driven by a shared l",
+        "error": null
+      },
+      {
+        "step": 10,
+        "candidate_id": "v10b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.817527,
+        "cand_fitness": 1.412702,
+        "hypothesis": "Replace the additive sinusoid+AR template with a **causal spectral synthesis** that (a) estimates each channel's full real PSD and lag-1..p1 ACF from `history_norm`, (b) synthesizes each window as a single continuous trajectory via inverse-",
+        "error": null
+      },
+      {
+        "step": 11,
+        "candidate_id": "v11a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.908856,
+        "cand_fitness": 1.299669,
+        "hypothesis": "Build each window as one continuous trajectory from a per-channel AR(2) whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), plus a per-channel slow OU trend scaled to the rea",
+        "error": null
+      },
+      {
+        "step": 11,
+        "candidate_id": "v11b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.908856,
+        "cand_fitness": 1.248449,
+        "hypothesis": "Replace the additive sinusoid+AR template with a **causal residual-bootstrap + per-window random-phase spectral warp**: sample real contiguous residual blocks from `history_norm` (preserving true ACF/PSD/p1 sign/cross-channel correlation), ",
+        "error": null
+      }
+    ]
+  },
+  "config": {
+    "dataset": "ett1_15T",
+    "channels": 7,
+    "p1": 96,
+    "p2": 672,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "start_idx": 40000,
+    "test_region_start": 44709,
+    "k_init": 20,
+    "init_len": 547,
+    "seq_len": 336,
+    "pred_len": 192,
+    "eval_stride": 32,
+    "n_steps": 12,
+    "n_syn_online": 5000,
+    "n_val_syn": 2500,
+    "seed": 42
+  }
+}

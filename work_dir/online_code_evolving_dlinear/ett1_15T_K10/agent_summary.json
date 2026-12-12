@@ -1,0 +1,369 @@
+{
+  "n_steps": 12,
+  "norm_scale": [
+    7.419972,
+    1.907201,
+    7.264542,
+    1.730875,
+    1.154009,
+    0.574583,
+    6.448634
+  ],
+  "overall": {
+    "count": 12,
+    "std_mse": 0.490231,
+    "std_mae": 0.492585,
+    "raw_mae": 2.0689,
+    "raw_rmse": 3.9515,
+    "raw_mse": 15.6141,
+    "dir_acc": 0.7542,
+    "bias_std": 0.0028,
+    "buckets": {
+      "near": {
+        "std_mse": 0.413542,
+        "std_mae": 0.457186,
+        "raw_mae": 1.8009,
+        "dir_acc": 0.8113
+      },
+      "mid": {
+        "std_mse": 0.445417,
+        "std_mae": 0.457187,
+        "raw_mae": 1.9583,
+        "dir_acc": 0.7088
+      },
+      "far": {
+        "std_mse": 0.550982,
+        "std_mae": 0.527983,
+        "raw_mae": 2.2582,
+        "dir_acc": 0.7484
+      }
+    }
+  },
+  "phases": {
+    "early": {
+      "count": 4,
+      "std_mse": 0.490884,
+      "std_mae": 0.485551,
+      "raw_mae": 1.9886,
+      "raw_rmse": 3.9316,
+      "raw_mse": 15.4572,
+      "dir_acc": 0.7865,
+      "bias_std": 0.1255,
+      "buckets": {
+        "near": {
+          "std_mse": 0.399887,
+          "std_mae": 0.444593,
+          "raw_mae": 1.6107,
+          "dir_acc": 0.8044
+        },
+        "mid": {
+          "std_mse": 0.374328,
+          "std_mae": 0.425119,
+          "raw_mae": 1.6711,
+          "dir_acc": 0.7418
+        },
+        "far": {
+          "std_mse": 0.59466,
+          "std_mae": 0.536246,
+          "raw_mae": 2.3364,
+          "dir_acc": 0.7998
+        }
+      }
+    },
+    "mid": {
+      "count": 4,
+      "std_mse": 0.602324,
+      "std_mae": 0.527391,
+      "raw_mae": 2.3196,
+      "raw_rmse": 4.5637,
+      "raw_mse": 20.827,
+      "dir_acc": 0.7117,
+      "bias_std": -0.0528,
+      "buckets": {
+        "near": {
+          "std_mse": 0.341216,
+          "std_mae": 0.389643,
+          "raw_mae": 1.7364,
+          "dir_acc": 0.8118
+        },
+        "mid": {
+          "std_mse": 0.634059,
+          "std_mae": 0.531434,
+          "raw_mae": 2.3371,
+          "dir_acc": 0.6562
+        },
+        "far": {
+          "std_mse": 0.717011,
+          "std_mae": 0.594243,
+          "raw_mae": 2.6025,
+          "dir_acc": 0.6894
+        }
+      }
+    },
+    "late": {
+      "count": 4,
+      "std_mse": 0.377484,
+      "std_mae": 0.464812,
+      "raw_mae": 1.8985,
+      "raw_rmse": 3.2493,
+      "raw_mse": 10.558,
+      "dir_acc": 0.7645,
+      "bias_std": -0.0643,
+      "buckets": {
+        "near": {
+          "std_mse": 0.499522,
+          "std_mae": 0.53732,
+          "raw_mae": 2.0556,
+          "dir_acc": 0.8177
+        },
+        "mid": {
+          "std_mse": 0.327865,
+          "std_mae": 0.415009,
+          "raw_mae": 1.8666,
+          "dir_acc": 0.7285
+        },
+        "far": {
+          "std_mse": 0.341274,
+          "std_mae": 0.45346,
+          "raw_mae": 1.8358,
+          "dir_acc": 0.7559
+        }
+      }
+    }
+  },
+  "evolution_summary": {
+    "accepted_versions": [
+      "v0",
+      "v1a",
+      "v2b"
+    ],
+    "n_accepted": 2,
+    "final_selected_version": "v2b",
+    "final_causal_backtest_scores": {
+      "v0": 6.65791,
+      "v1a": 0.940066,
+      "v2b": 0.783609
+    },
+    "archive": [
+      {
+        "step": 1,
+        "candidate_id": "v1a",
+        "mode": "refine",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 1.944338,
+        "cand_fitness": 0.303331,
+        "hypothesis": "Replace bootstrap with a fully synthetic, vectorized generative model: per-window random baseline offsets, random primary/secondary phase, amplitude modulation, and a smooth AR(1)-driven slow trend plus seasonal harmonics, so windows are i.",
+        "error": null
+      },
+      {
+        "step": 1,
+        "candidate_id": "v1b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 1.944338,
+        "cand_fitness": 0.31281,
+        "hypothesis": "Replace bootstrap with a parametric stochastic synthesis: per-window random phase, random baseline offset, random amplitude, and a smooth AR(1)-like trend + dual-period harmonic seasonal + stochastic noise, all generated i.i.d. across windo",
+        "error": null
+      },
+      {
+        "step": 2,
+        "candidate_id": "v2a",
+        "mode": "refine",
+        "status": "ERROR",
+        "incumbent_fitness": 0.303489,
+        "cand_fitness": null,
+        "hypothesis": "Replace the single sinusoid + dominant AR(1) with a multi-harmonic seasonal basis (fundamental + 2nd/3rd harmonics at p1, plus p2) whose amplitudes are fit per-channel from the causal history via least squares, combined with a *weaker* AR(1",
+        "error": "repair_failed: ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (64,528,2)->(64,528,newaxis,2) (7,2)->(2,7)  (initial: ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (64,528,2)->(64,528,newaxis,2) (7,2)->(2,7) )"
+      },
+      {
+        "step": 2,
+        "candidate_id": "v2b",
+        "mode": "explore",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 0.303489,
+        "cand_fitness": 0.236538,
+        "hypothesis": "Replace the sinusoidal+AR template with a data-driven, vectorized generative model that (1) estimates a per-channel diurnal waveform (mean daily profile + its harmonics) directly from the causal history and resamples it with random phase/am",
+        "error": null
+      },
+      {
+        "step": 3,
+        "candidate_id": "v3",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.498275,
+        "cand_fitness": 0.85732,
+        "hypothesis": "Replacing the single sinusoid + dominant AR(1) with (a) a data-driven multi-harmonic seasonal basis fit per channel from the causal history (fundamental + harmonics at p1 and p2, with per-window random phase/amplitude), (b) a proper AR(1) t",
+        "error": null
+      },
+      {
+        "step": 4,
+        "candidate_id": "v4",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.712387,
+        "cand_fitness": 0.712853,
+        "hypothesis": "Replace the fixed-strength OU + random-phase daily profile with (a) a per-channel data-driven seasonal waveform whose amplitude is calibrated to the *observed* ac_p1 (so weak/negative-seasonality channels like ch4–ch6 get near-zero or sign-",
+        "error": null
+      },
+      {
+        "step": 5,
+        "candidate_id": "v5a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.622844,
+        "cand_fitness": 0.822472,
+        "hypothesis": "Fit a per-channel multi-harmonic seasonal basis (fundamental + 2nd/3rd harmonics at p1, plus p2) directly from the causal history via least squares, then generate windows as a correlated OU slow trend (matched to observed ac1 and slow_ma_va",
+        "error": null
+      },
+      {
+        "step": 5,
+        "candidate_id": "v5b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.622844,
+        "cand_fitness": 0.888721,
+        "hypothesis": "Build windows as a single continuous state-space trajectory per channel sampled from a *jointly-conditioned* linear-Gaussian process (spectral synthesis): draw a random Fourier-phase realization of a per-channel spectral density estimated f",
+        "error": null
+      },
+      {
+        "step": 6,
+        "candidate_id": "v6a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.546222,
+        "cand_fitness": 0.60135,
+        "hypothesis": "Anchor each window's seasonal phase to the actual causal phase at `start_idx` (with small jitter) and calibrate per-channel seasonal amplitude to the *observed* ac_p1 (so weak/negative-seasonality channels get near-zero or sign-corrected se",
+        "error": null
+      },
+      {
+        "step": 6,
+        "candidate_id": "v6b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.546222,
+        "cand_fitness": 1.045201,
+        "hypothesis": "Replace the \"profile + sinusoid + OU\" additive template with a **single continuous Gaussian-process trajectory** per window per channel, synthesized by spectral (Fourier-domain) sampling of a per-channel PSD estimated directly from the caus",
+        "error": null
+      },
+      {
+        "step": 7,
+        "candidate_id": "v7a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.594119,
+        "cand_fitness": 1.818588,
+        "hypothesis": "Replace the additive \"profile + sinusoid + OU + noise\" template with a **single continuous Gaussian-process trajectory per window per channel**, synthesized by spectral (Fourier-domain) sampling of a per-channel PSD estimated directly from ",
+        "error": null
+      },
+      {
+        "step": 7,
+        "candidate_id": "v7b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.594119,
+        "cand_fitness": 1.030202,
+        "hypothesis": "Replace the additive template with a **per-channel spectral Gaussian-process trajectory** synthesized by inverse-FFT from a PSD estimated directly from the causal history (Welch-style, with phase randomization per window), which by construc",
+        "error": null
+      },
+      {
+        "step": 8,
+        "candidate_id": "v8a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.763597,
+        "cand_fitness": 1.304353,
+        "hypothesis": "Replace the additive template with a single continuous per-channel Gaussian-process trajectory synthesized by inverse-FFT from a per-channel PSD estimated from the causal history (Welch-style), with cross-channel correlation imposed via a s",
+        "error": null
+      },
+      {
+        "step": 8,
+        "candidate_id": "v8b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.763597,
+        "cand_fitness": 1.225246,
+        "hypothesis": "Replace the additive template with a single continuous per-window stochastic process sampled in the frequency domain from a per-channel PSD estimated causally (Welch-averaged periodogram with log-frequency smoothing plus a fitted AR(1)/OU l",
+        "error": null
+      },
+      {
+        "step": 9,
+        "candidate_id": "v9a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.791872,
+        "cand_fitness": 1.111843,
+        "hypothesis": "Replace the additive template with a single continuous per-channel GP trajectory synthesized by inverse-FFT from a causally-estimated per-channel PSD (Welch periodogram with log-frequency smoothing), with cross-channel correlation imposed v",
+        "error": null
+      },
+      {
+        "step": 9,
+        "candidate_id": "v9b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.791872,
+        "cand_fitness": 1.823233,
+        "hypothesis": "Replace the additive template with a single continuous multivariate Gaussian-process trajectory per window, synthesized in the frequency domain from a causally-estimated cross-spectral density matrix (Welch-averaged per-channel periodograms",
+        "error": null
+      },
+      {
+        "step": 10,
+        "candidate_id": "v10a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.742739,
+        "cand_fitness": 1.184281,
+        "hypothesis": "Replace the additive template with a single continuous per-channel Gaussian-process trajectory synthesized by inverse-FFT from a per-channel PSD that is *directly calibrated* to match the observed lag-1 and lag-p1 autocorrelations (via a tw",
+        "error": null
+      },
+      {
+        "step": 10,
+        "candidate_id": "v10b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.742739,
+        "cand_fitness": 0.815792,
+        "hypothesis": "Replace the additive template with a per-channel **state-space AR(2) process** whose two complex poles are fit directly from the causal history (matched to observed ac1 and ac_p1 sign/magnitude), driven by a cross-channel-correlated innovat",
+        "error": null
+      },
+      {
+        "step": 11,
+        "candidate_id": "v11a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.783609,
+        "cand_fitness": 1.176796,
+        "hypothesis": "Generate each window as one continuous trajectory from a per-channel AR(2) process whose complex poles are fit to the observed `ac1` and `ac_p1` (so seasonal autocorrelation sign/magnitude matches reality), driven by cross-channel-correlate",
+        "error": null
+      },
+      {
+        "step": 11,
+        "candidate_id": "v11b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.783609,
+        "cand_fitness": 1.48677,
+        "hypothesis": "Replace the additive template with a single continuous per-channel Gaussian-process trajectory sampled in the frequency domain from a per-channel PSD that is *directly calibrated* to the observed ac1, ac_p1, and slow-MA-variance-ratio (via ",
+        "error": null
+      }
+    ]
+  },
+  "config": {
+    "dataset": "ett1_15T",
+    "channels": 7,
+    "p1": 96,
+    "p2": 672,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "start_idx": 40000,
+    "test_region_start": 44709,
+    "k_init": 10,
+    "init_len": 537,
+    "seq_len": 336,
+    "pred_len": 192,
+    "eval_stride": 32,
+    "n_steps": 12,
+    "n_syn_online": 5000,
+    "n_val_syn": 2500,
+    "seed": 42
+  }
+}

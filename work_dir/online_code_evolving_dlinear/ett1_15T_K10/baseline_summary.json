@@ -1,0 +1,151 @@
+{
+  "n_steps": 12,
+  "norm_scale": [
+    7.419972,
+    1.907201,
+    7.264542,
+    1.730875,
+    1.154009,
+    0.574583,
+    6.448634
+  ],
+  "overall": {
+    "count": 12,
+    "std_mse": 0.727089,
+    "std_mae": 0.610002,
+    "raw_mae": 2.6196,
+    "raw_rmse": 4.8772,
+    "raw_mse": 23.7869,
+    "dir_acc": 0.7254,
+    "bias_std": 0.0583,
+    "buckets": {
+      "near": {
+        "std_mse": 0.558169,
+        "std_mae": 0.541467,
+        "raw_mae": 2.1493,
+        "dir_acc": 0.7634
+      },
+      "mid": {
+        "std_mse": 0.703568,
+        "std_mae": 0.601391,
+        "raw_mae": 2.6304,
+        "dir_acc": 0.6563
+      },
+      "far": {
+        "std_mse": 0.823309,
+        "std_mae": 0.648576,
+        "raw_mae": 2.8493,
+        "dir_acc": 0.7409
+      }
+    }
+  },
+  "phases": {
+    "early": {
+      "count": 4,
+      "std_mse": 0.684866,
+      "std_mae": 0.59743,
+      "raw_mae": 2.3582,
+      "raw_rmse": 4.3448,
+      "raw_mse": 18.8773,
+      "dir_acc": 0.7268,
+      "bias_std": 0.116,
+      "buckets": {
+        "near": {
+          "std_mse": 0.415011,
+          "std_mae": 0.502817,
+          "raw_mae": 1.9951,
+          "dir_acc": 0.7291
+        },
+        "mid": {
+          "std_mse": 0.516705,
+          "std_mae": 0.549612,
+          "raw_mae": 2.1723,
+          "dir_acc": 0.6919
+        },
+        "far": {
+          "std_mse": 0.903873,
+          "std_mae": 0.668647,
+          "raw_mae": 2.6327,
+          "dir_acc": 0.7429
+        }
+      }
+    },
+    "mid": {
+      "count": 4,
+      "std_mse": 0.836354,
+      "std_mae": 0.627571,
+      "raw_mae": 2.7914,
+      "raw_rmse": 5.5116,
+      "raw_mse": 30.3774,
+      "dir_acc": 0.7091,
+      "bias_std": 0.1326,
+      "buckets": {
+        "near": {
+          "std_mse": 0.624374,
+          "std_mae": 0.518343,
+          "raw_mae": 2.1576,
+          "dir_acc": 0.7969
+        },
+        "mid": {
+          "std_mse": 1.069094,
+          "std_mae": 0.733181,
+          "raw_mae": 3.3824,
+          "dir_acc": 0.5834
+        },
+        "far": {
+          "std_mse": 0.825974,
+          "std_mae": 0.629382,
+          "raw_mae": 2.8128,
+          "dir_acc": 0.7281
+        }
+      }
+    },
+    "late": {
+      "count": 4,
+      "std_mse": 0.660047,
+      "std_mae": 0.605004,
+      "raw_mae": 2.7091,
+      "raw_rmse": 4.7017,
+      "raw_mse": 22.1059,
+      "dir_acc": 0.7403,
+      "bias_std": -0.0737,
+      "buckets": {
+        "near": {
+          "std_mse": 0.635121,
+          "std_mae": 0.60324,
+          "raw_mae": 2.2951,
+          "dir_acc": 0.7641
+        },
+        "mid": {
+          "std_mse": 0.524906,
+          "std_mae": 0.521379,
+          "raw_mae": 2.3366,
+          "dir_acc": 0.6935
+        },
+        "far": {
+          "std_mse": 0.74008,
+          "std_mae": 0.647699,
+          "raw_mae": 3.1024,
+          "dir_acc": 0.7519
+        }
+      }
+    }
+  },
+  "config": {
+    "dataset": "ett1_15T",
+    "channels": 7,
+    "p1": 96,
+    "p2": 672,
+    "domain": "energy (ETTm1 transformer oil temp)",
+    "freq": "15T",
+    "start_idx": 40000,
+    "test_region_start": 44709,
+    "k_init": 10,
+    "init_len": 537,
+    "seq_len": 336,
+    "pred_len": 192,
+    "eval_stride": 32,
+    "n_steps": 12,
+    "seed": 42
+  }
+}

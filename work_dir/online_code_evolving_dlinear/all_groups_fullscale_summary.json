@@ -1,0 +1,2608 @@
+{
+  "electricity_H_K10": {
+    "stage1": {
+      "n_steps": 12,
+      "baseline_overall": {
+        "count": 12,
+        "std_mse": 0.314978,
+        "std_mae": 0.446943,
+        "raw_mae": 219.9547,
+        "raw_rmse": 276.1987,
+        "raw_mse": 76285.6977,
+        "dir_acc": 0.839,
+        "bias_std": -0.2569,
+        "buckets": {
+          "near": {
+            "std_mse": 0.288568,
+            "std_mae": 0.42797,
+            "raw_mae": 210.6175,
+            "dir_acc": 0.8195
+          },
+          "mid": {
+            "std_mse": 0.320282,
+            "std_mae": 0.451648,
+            "raw_mae": 222.2705,
+            "dir_acc": 0.8524
+          },
+          "far": {
+            "std_mse": 0.325531,
+            "std_mae": 0.454076,
+            "raw_mae": 223.4654,
+            "dir_acc": 0.842
+          }
+        }
+      },
+      "agent_overall": {
+        "count": 12,
+        "std_mse": 0.176488,
+        "std_mae": 0.3247,
+        "raw_mae": 159.7953,
+        "raw_rmse": 206.7471,
+        "raw_mse": 42744.3448,
+        "dir_acc": 0.8711,
+        "bias_std": -0.1006,
+        "buckets": {
+          "near": {
+            "std_mse": 0.164455,
+            "std_mae": 0.307789,
+            "raw_mae": 151.4727,
+            "dir_acc": 0.8663
+          },
+          "mid": {
+            "std_mse": 0.174231,
+            "std_mae": 0.329393,
+            "raw_mae": 162.1045,
+            "dir_acc": 0.8715
+          },
+          "far": {
+            "std_mse": 0.183634,
+            "std_mae": 0.33081,
+            "raw_mae": 162.8021,
+            "dir_acc": 0.8733
+          }
+        }
+      },
+      "overall_improvement": {
+        "std_mse_improvement_pct": 43.97,
+        "std_mae_improvement_pct": 27.35,
+        "win_rate_mse": 1.0,
+        "step_wins_mse": 12
+      },
+      "phase_comparison": {
+        "early": {
+          "baseline_std_mse": 0.319536,
+          "agent_std_mse": 0.209442,
+          "std_mse_improvement_pct": 34.45
+        },
+        "mid": {
+          "baseline_std_mse": 0.312733,
+          "agent_std_mse": 0.178329,
+          "std_mse_improvement_pct": 42.98
+        },
+        "late": {
+          "baseline_std_mse": 0.312665,
+          "agent_std_mse": 0.141693,
+          "std_mse_improvement_pct": 54.68
+        }
+      },
+      "step_std_mse": {
+        "baseline": [
+          0.43501,
+          0.32237,
+          0.26863,
+          0.25213,
+          0.27864,
+          0.26511,
+          0.338,
+          0.36918,
+          0.38127,
+          0.31136,
+          0.32843,
+          0.22961
+        ],
+        "agent": [
+          0.32417,
+          0.19639,
+          0.15231,
+          0.1649,
+          0.19581,
+          0.16749,
+          0.17944,
+          0.17057,
+          0.15866,
+          0.13348,
+          0.14583,
+          0.12881
+        ]
+      }
+    },
+    "evolution_summary": {
+      "accepted_versions": [
+        "v0",
+        "v1a",
+        "v2b"
+      ],
+      "n_accepted": 2,
+      "final_selected_version": "v2b",
+      "final_causal_backtest_scores": {
+        "v0": 1.311691,
+        "v1a": 0.238083,
+        "v2b": 0.144577
+      },
+      "archive": [
+        {
+          "step": 1,
+          "candidate_id": "v1a",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 1.598629,
+          "cand_fitness": 0.236287,
+          "hypothesis": "Generate each window as a *fresh continuous trajectory* from a phase-randomized, multi-harmonic (p1 + p2) seasonal model with slowly-varying amplitude/level drawn per-window, plus a smooth low-order trend and an AR(1)-like colored residual ",
+          "error": null
+        },
+        {
+          "step": 1,
+          "candidate_id": "v1b",
+          "mode": "explore",
+          "status": "ERROR",
+          "incumbent_fitness": 1.598629,
+          "cand_fitness": null,
+          "hypothesis": "Generate each window as a *continuous* trajectory sampled from a phase-randomized, multi-harmonic periodic-plus-stochastic process where the trend and seasonal components are synthesized jointly over the full `seq_len+pred_len` horizon with",
+          "error": "repair_failed: ValueError: operand has more dimensions than subscripts given in einstein sum, but no '...' ellipsis provided to broadcast the extra dimensions. (initial: TimeoutError: Synthesizer too slow: n_syn=64 took 1.39s > 0.65s; vectorize across the batch dimension n_syn instead of looping over samples.)"
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.14086,
+          "cand_fitness": 0.135802,
+          "hypothesis": "Replace the pure-sinusoid seasonal with a phase-randomized *asymmetric* cycle shape (harmonics with realistic phase offsets producing the observed ac_p1_half≈-0.54), tighten residual AR(1) correlation to match real ac1≈0.86 (less smoothing,",
+          "error": null
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2b",
+          "mode": "explore",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 0.14086,
+          "cand_fitness": 0.064928,
+          "hypothesis": "Replacing the boxcar-smoothed AR(1)-like residual with a proper AR(1) process driven by white noise (giving realistic lag-1 autocorrelation and spectral decay), and replacing the pure sinusoidal seasonal with a phase-randomized but *shape-p",
+          "error": null
+        },
+        {
+          "step": 3,
+          "candidate_id": "v3",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.076192,
+          "cand_fitness": 0.140395,
+          "hypothesis": "Replace the folded-template seasonal with a phase-randomized multi-harmonic cycle whose harmonic phases are tuned to reproduce the observed ac_p1_half≈-0.54 (asymmetric shape), and replace the pure AR(1) residual with a two-component colore",
+          "error": null
+        },
+        {
+          "step": 4,
+          "candidate_id": "v4",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.075036,
+          "cand_fitness": 0.102127,
+          "hypothesis": "Replace the folded-template seasonal with a phase-randomized multi-harmonic cycle (harmonics 1..4 of p1 plus 1..2 of p2 with realistic phase offsets and reduced amplitude so ac_p1 drops toward ~0.89), and replace the pure AR(1) residual wit",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.120881,
+          "cand_fitness": 0.179732,
+          "hypothesis": "Replace the folded-template seasonal with a phase-randomized multi-harmonic cycle (harmonics 1..3 of p1 plus 1..2 of p2 with realistic phase offsets producing ac_p1_half≈-0.54), reduce seasonal amplitude so ac_p1 drops toward ~0.89, and rep",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.120881,
+          "cand_fitness": 1.639893,
+          "hypothesis": "Replace template-folding with a *spectral synthesis* approach: build each window as a sum of phase-randomized sinusoids whose amplitudes follow the real causal power spectrum (estimated by periodogram of the detrended history), plus a weak ",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.118212,
+          "cand_fitness": 0.507102,
+          "hypothesis": "Replace the folded-template + independent-offset composition with a single continuous trajectory generated by (a) a phase-randomized multi-harmonic seasonal whose harmonic amplitudes are calibrated to match real ac_p1≈0.887 and ac_p1_half≈-",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.118212,
+          "cand_fitness": 0.159636,
+          "hypothesis": "Replace template-folding with a *spectral-shape synthesis*: sample each window's seasonal as a sum of sinusoids at p1 and p2 harmonics whose amplitudes are drawn from the real causal periodogram (so spectral tilt matches reality), add a sma",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.135811,
+          "cand_fitness": 0.186593,
+          "hypothesis": "Replace the fixed folded template with a per-window phase-randomized multi-harmonic seasonal (harmonics of p1 and p2 with per-window random phases and amplitudes calibrated to hit ac_p1≈0.887 and ac_p1_half≈-0.54), and replace the pure AR(1",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7b",
+          "mode": "explore",
+          "status": "ERROR",
+          "incumbent_fitness": 0.135811,
+          "cand_fitness": null,
+          "hypothesis": "Replace template-folding with a fully generative, continuous multi-scale process — a phase-randomized sum of p1/p2 harmonics with calibrated amplitude decay plus a slow stochastic level (integrated AR(1)) and a short-memory AR(1) residual —",
+          "error": "repair_failed: ValueError: operands could not be broadcast together with shapes (1,7,1) (1,528,1)  (initial: ValueError: operands could not be broadcast together with shapes (1,7,1) (1,528,1) )"
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.14,
+          "cand_fitness": 0.25922,
+          "hypothesis": "Generate each window as a single continuous trajectory from a *shared* underlying stochastic process (phase-randomized multi-harmonic seasonal with calibrated asymmetric shape + slow integrated-AR(1) level + short AR(1) residual), so that x",
+          "error": null
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.14,
+          "cand_fitness": 0.612236,
+          "hypothesis": "Generate each window as a single continuous trajectory from a *spectral synthesis* process whose power spectrum is estimated causally from the detrended history (so PSD tilt and ac1/ac_p1 match reality), combined with a slow stochastic leve",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.143306,
+          "cand_fitness": 0.233261,
+          "hypothesis": "Generate each window as one continuous trajectory from a shared stochastic process — a phase-randomized multi-harmonic seasonal (harmonics of p1 and p2 with calibrated amplitude decay to hit ac_p1≈0.887 and ac_p1_half≈-0.54) plus a slow int",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.143306,
+          "cand_fitness": 0.233266,
+          "hypothesis": "Generate each window as one continuous trajectory from a causally-estimated spectral model (periodogram of detrended history) plus an integrated slow level and a short-memory AR(1) residual, with per-window phase randomization and amplitude",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.147087,
+          "cand_fitness": 0.198691,
+          "hypothesis": "Replace template-folding with a single continuous, causally-calibrated stochastic trajectory per window: a phase-randomized multi-harmonic seasonal (harmonics of p1 and p2 with amplitude decay calibrated to hit ac_p1≈0.887 and ac_p1_half≈-0",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.147087,
+          "cand_fitness": 0.17328,
+          "hypothesis": "Generate each window as one continuous trajectory from a *single shared* generative process — a phase-randomized multi-harmonic seasonal (harmonics of p1 and p2 with calibrated amplitude decay tuned to hit ac_p1≈0.887 and ac_p1_half≈-0.54) ",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.144577,
+          "cand_fitness": 11.458276,
+          "hypothesis": "Generate each window as one continuous trajectory from a shared stochastic process — a phase-randomized multi-harmonic seasonal (harmonics of p1 and p2 with amplitude decay calibrated to hit ac_p1≈0.887 and ac_p1_half≈-0.54) plus a slow int",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.144577,
+          "cand_fitness": 6.223693,
+          "hypothesis": "Replace template-folding with a single continuous, causally-calibrated *state-space* trajectory per window: a phase-randomized multi-harmonic seasonal (harmonics of p1 and p2 with amplitude decay fit to real ac_p1≈0.887 and ac_p1_half≈−0.54",
+          "error": null
+        }
+      ]
+    },
+    "stage2": {
+      "group": "electricity_H_K10",
+      "dataset": "electricity_H",
+      "k_init": 10,
+      "n_target_synthetic": 30839,
+      "evolved_version": "v2b",
+      "stage1_visible_range": [
+        28051,
+        28940
+      ],
+      "test_region_start": 31252,
+      "models": {
+        "ColdStart_K_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.805584,
+            "std_mae": 0.698984,
+            "raw_mae": 343.9921,
+            "raw_rmse": 441.7097,
+            "dir_acc": 0.7944,
+            "per_channel_std_mse": [
+              0.80558
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.878272,
+                "std_mae": 0.727902
+              },
+              "mid": {
+                "std_mse": 0.76615,
+                "std_mae": 0.682422
+              },
+              "far": {
+                "std_mse": 0.788957,
+                "std_mae": 0.692805
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.807,
+            "std_mae": 0.703974,
+            "raw_mae": 346.448,
+            "raw_rmse": 442.0978,
+            "dir_acc": 0.7959,
+            "per_channel_std_mse": [
+              0.807
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.87373,
+                "std_mae": 0.729337
+              },
+              "mid": {
+                "std_mse": 0.781546,
+                "std_mae": 0.694926
+              },
+              "far": {
+                "std_mse": 0.786363,
+                "std_mae": 0.695816
+              }
+            }
+          },
+          "n_train_real": 10,
+          "n_train_syn": 0,
+          "elapsed_sec": 7.72
+        },
+        "Stage1_Continuous_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.26557,
+            "std_mae": 0.379374,
+            "raw_mae": 186.7021,
+            "raw_rmse": 253.6127,
+            "dir_acc": 0.8671,
+            "per_channel_std_mse": [
+              0.26557
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.164951,
+                "std_mae": 0.312989
+              },
+              "mid": {
+                "std_mse": 0.252053,
+                "std_mae": 0.362327
+              },
+              "far": {
+                "std_mse": 0.322638,
+                "std_mae": 0.42109
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.247624,
+            "std_mae": 0.370641,
+            "raw_mae": 182.4044,
+            "raw_rmse": 244.894,
+            "dir_acc": 0.8794,
+            "per_channel_std_mse": [
+              0.24762
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.167492,
+                "std_mae": 0.312677
+              },
+              "mid": {
+                "std_mse": 0.225077,
+                "std_mae": 0.351943
+              },
+              "far": {
+                "std_mse": 0.298964,
+                "std_mae": 0.408973
+              }
+            }
+          },
+          "n_train_real": 362,
+          "n_train_syn": 0,
+          "elapsed_sec": 0.85
+        },
+        "Agent_CodeEvo_FullScale_K": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.149755,
+            "std_mae": 0.262884,
+            "raw_mae": 129.3735,
+            "raw_rmse": 190.4461,
+            "dir_acc": 0.8978,
+            "per_channel_std_mse": [
+              0.14976
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.099571,
+                "std_mae": 0.234646
+              },
+              "mid": {
+                "std_mse": 0.170916,
+                "std_mae": 0.2696
+              },
+              "far": {
+                "std_mse": 0.164266,
+                "std_mae": 0.273645
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.133381,
+            "std_mae": 0.254742,
+            "raw_mae": 125.3667,
+            "raw_rmse": 179.7333,
+            "dir_acc": 0.9079,
+            "per_channel_std_mse": [
+              0.13338
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.098926,
+                "std_mae": 0.232435
+              },
+              "mid": {
+                "std_mse": 0.141504,
+                "std_mae": 0.257307
+              },
+              "far": {
+                "std_mse": 0.146547,
+                "std_mae": 0.264613
+              }
+            }
+          },
+          "n_train_real": 10,
+          "n_train_syn": 30839,
+          "elapsed_sec": 23.54
+        },
+        "Agent_CodeEvo_FullScale_Stage1": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.147711,
+            "std_mae": 0.260789,
+            "raw_mae": 128.3426,
+            "raw_rmse": 189.142,
+            "dir_acc": 0.9007,
+            "per_channel_std_mse": [
+              0.14771
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.096531,
+                "std_mae": 0.23138
+              },
+              "mid": {
+                "std_mse": 0.170207,
+                "std_mae": 0.268514
+              },
+              "far": {
+                "std_mse": 0.162053,
+                "std_mae": 0.271631
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.131856,
+            "std_mae": 0.253202,
+            "raw_mae": 124.6087,
+            "raw_rmse": 178.7031,
+            "dir_acc": 0.909,
+            "per_channel_std_mse": [
+              0.13186
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.096375,
+                "std_mae": 0.230218
+              },
+              "mid": {
+                "std_mse": 0.140672,
+                "std_mae": 0.256992
+              },
+              "far": {
+                "std_mse": 0.145189,
+                "std_mae": 0.262799
+              }
+            }
+          },
+          "n_train_real": 362,
+          "n_train_syn": 30839,
+          "elapsed_sec": 23.88
+        },
+        "Oracle_FullReal_5000": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.131962,
+            "std_mae": 0.241388,
+            "raw_mae": 118.7945,
+            "raw_rmse": 178.7748,
+            "dir_acc": 0.9058,
+            "per_channel_std_mse": [
+              0.13196
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.085161,
+                "std_mae": 0.21237
+              },
+              "mid": {
+                "std_mse": 0.156199,
+                "std_mae": 0.251289
+              },
+              "far": {
+                "std_mse": 0.143244,
+                "std_mae": 0.250946
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.1195,
+            "std_mae": 0.236765,
+            "raw_mae": 116.5196,
+            "raw_rmse": 170.124,
+            "dir_acc": 0.9137,
+            "per_channel_std_mse": [
+              0.1195
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.085831,
+                "std_mae": 0.212121
+              },
+              "mid": {
+                "std_mse": 0.12727,
+                "std_mae": 0.239337
+              },
+              "far": {
+                "std_mse": 0.132449,
+                "std_mae": 0.247801
+              }
+            }
+          },
+          "n_train_real": 5000,
+          "n_train_syn": 0,
+          "elapsed_sec": 4.97
+        }
+      }
+    },
+    "stage2_improvements": {
+      "test_npy_100": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 81.41,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 44.38
+      },
+      "continuous_test_region": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 83.47,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 46.75
+      }
+    }
+  },
+  "electricity_H_K20": {
+    "stage1": {
+      "n_steps": 12,
+      "baseline_overall": {
+        "count": 12,
+        "std_mse": 0.310441,
+        "std_mae": 0.441626,
+        "raw_mae": 217.338,
+        "raw_rmse": 274.2024,
+        "raw_mse": 75186.93,
+        "dir_acc": 0.8737,
+        "bias_std": -0.265,
+        "buckets": {
+          "near": {
+            "std_mse": 0.300347,
+            "std_mae": 0.420757,
+            "raw_mae": 207.0681,
+            "dir_acc": 0.8906
+          },
+          "mid": {
+            "std_mse": 0.286795,
+            "std_mae": 0.438022,
+            "raw_mae": 215.5644,
+            "dir_acc": 0.8837
+          },
+          "far": {
+            "std_mse": 0.327312,
+            "std_mae": 0.453862,
+            "raw_mae": 223.3597,
+            "dir_acc": 0.8602
+          }
+        }
+      },
+      "agent_overall": {
+        "count": 12,
+        "std_mse": 0.347122,
+        "std_mae": 0.454252,
+        "raw_mae": 223.5518,
+        "raw_rmse": 289.9498,
+        "raw_mse": 84070.8634,
+        "dir_acc": 0.8667,
+        "bias_std": -0.0943,
+        "buckets": {
+          "near": {
+            "std_mse": 0.255668,
+            "std_mae": 0.400006,
+            "raw_mae": 196.8557,
+            "dir_acc": 0.8767
+          },
+          "mid": {
+            "std_mse": 0.306523,
+            "std_mae": 0.440524,
+            "raw_mae": 216.7957,
+            "dir_acc": 0.8646
+          },
+          "far": {
+            "std_mse": 0.41315,
+            "std_mae": 0.488239,
+            "raw_mae": 240.2778,
+            "dir_acc": 0.8628
+          }
+        }
+      },
+      "overall_improvement": {
+        "std_mse_improvement_pct": -11.82,
+        "std_mae_improvement_pct": -2.86,
+        "win_rate_mse": 0.5833,
+        "step_wins_mse": 7
+      },
+      "phase_comparison": {
+        "early": {
+          "baseline_std_mse": 0.308763,
+          "agent_std_mse": 0.545206,
+          "std_mse_improvement_pct": -76.58
+        },
+        "mid": {
+          "baseline_std_mse": 0.297685,
+          "agent_std_mse": 0.30351,
+          "std_mse_improvement_pct": -1.96
+        },
+        "late": {
+          "baseline_std_mse": 0.324877,
+          "agent_std_mse": 0.192651,
+          "std_mse_improvement_pct": 40.7
+        }
+      },
+      "step_std_mse": {
+        "baseline": [
+          0.3489,
+          0.33232,
+          0.26991,
+          0.28392,
+          0.21398,
+          0.26994,
+          0.35819,
+          0.34862,
+          0.40348,
+          0.37389,
+          0.27998,
+          0.24216
+        ],
+        "agent": [
+          0.34388,
+          0.56303,
+          0.86386,
+          0.41006,
+          0.26531,
+          0.5195,
+          0.21961,
+          0.20962,
+          0.23976,
+          0.184,
+          0.18362,
+          0.16322
+        ]
+      }
+    },
+    "evolution_summary": {
+      "accepted_versions": [
+        "v0",
+        "v1a",
+        "v6b",
+        "v9a"
+      ],
+      "n_accepted": 3,
+      "final_selected_version": "v9a",
+      "final_causal_backtest_scores": {
+        "v0": 0.914042,
+        "v1a": 0.911683,
+        "v6b": 0.253281,
+        "v9a": 0.213665
+      },
+      "archive": [
+        {
+          "step": 1,
+          "candidate_id": "v1a",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 1.270488,
+          "cand_fitness": 0.383079,
+          "hypothesis": "Generate windows from a smooth, phase-randomized stochastic process that preserves the real ACF/spectral structure (via spectral synthesis / phase randomization of the detrended history) plus a slowly-varying baseline drawn from the observe",
+          "error": null
+        },
+        {
+          "step": 1,
+          "candidate_id": "v1b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 1.270488,
+          "cand_fitness": 2.312641,
+          "hypothesis": "Generate each window from scratch as a continuous stochastic process — a random-walk-integrated level plus a phase-randomized multi-harmonic seasonal component (periods p1, p2 and harmonics) plus AR(1)-like smooth noise — so x and y share i",
+          "error": null
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.31152,
+          "cand_fitness": 0.393078,
+          "hypothesis": "Instead of phase-randomizing the whole spectrum, decompose history into a phase-locked multi-harmonic seasonal template (periods p1, p2 with their true harmonics and phases estimated from history) plus a smooth AR(1)-driven baseline and a s",
+          "error": null
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.31152,
+          "cand_fitness": 0.714934,
+          "hypothesis": "Instead of phase-randomizing the FFT (which destroys seasonal phase structure), build each window as an explicit additive model — a smooth random-walk baseline + a coherent multi-harmonic seasonal component whose fundamental periods are p1 ",
+          "error": null
+        },
+        {
+          "step": 3,
+          "candidate_id": "v3",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.497524,
+          "cand_fitness": 0.515929,
+          "hypothesis": "Build each window as a coherent additive model — a phase-locked multi-harmonic seasonal template (fundamentals p1, p2 plus their true harmonics with phases estimated from history) + a smooth AR(1)-driven baseline + a short-memory AR(1) resi",
+          "error": null
+        },
+        {
+          "step": 4,
+          "candidate_id": "v4a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.552244,
+          "cand_fitness": 0.963791,
+          "hypothesis": "Replace phase-randomization with a phase-locked multi-harmonic seasonal template (fundamentals p1, p2 plus their true harmonics with phases estimated from history) combined with a smooth AR(1)-driven baseline and a short-memory AR(1) residu",
+          "error": null
+        },
+        {
+          "step": 4,
+          "candidate_id": "v4b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.552244,
+          "cand_fitness": 1.255247,
+          "hypothesis": "Instead of phase-randomizing the spectrum, build each window as a coherent additive process anchored to the real seasonal template — a phase-locked multi-harmonic seasonal component (fundamentals p1, p2 with harmonics and phases estimated f",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.697387,
+          "cand_fitness": 2.094256,
+          "hypothesis": "Replace global phase randomization with a phase-locked multi-harmonic seasonal template (fundamentals p1, p2 plus their true harmonics/phases estimated from history) combined with a smooth AR(1)-driven baseline whose variance matches the re",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.697387,
+          "cand_fitness": 0.973622,
+          "hypothesis": "Replace spectral synthesis with a **coherent phase-locked seasonal template** (fundamentals p1, p2 with their dominant harmonics and phases estimated from history) plus a **smooth low-order AR(1)-driven baseline** and a **short-memory AR(1)",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.870155,
+          "cand_fitness": 0.856153,
+          "hypothesis": "Build each window as a coherent, phase-locked additive process — a multi-harmonic seasonal template (fundamentals p1, p2 with true harmonics/phases estimated from history) plus a smooth low-frequency baseline and short-memory AR(1) residual",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6b",
+          "mode": "explore",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 0.870155,
+          "cand_fitness": 0.233121,
+          "hypothesis": "Build windows as a coherent additive process anchored to the real seasonal template — a phase-locked multi-harmonic seasonal component (fundamentals p1, p2 with harmonics and phases estimated from history) plus a smooth low-variance AR(1)-d",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.244593,
+          "cand_fitness": 0.606915,
+          "hypothesis": "Reduce over-persistence by (1) using a *per-window random phase* on each harmonic independently (not a single global shift) so windows are phase-diverse rather than phase-locked, (2) shrinking the slow AR(1) baseline amplitude and adding a ",
+          "error": null
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.259865,
+          "cand_fitness": 0.372264,
+          "hypothesis": "Replace the single phase-shift with per-harmonic independent random phases (phase-diverse but shape-coherent), shorten baseline memory (smaller phi) and boost the short-memory residual to match real ac1≈0.86, while keeping the seasonal temp",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9a",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 0.249519,
+          "cand_fitness": 0.20943,
+          "hypothesis": "Replace the single global phase-shift with per-harmonic independent random phases (phase-diverse but shape-coherent), shorten baseline memory (smaller phi) and boost the short-memory residual to match real ac1≈0.86, while keeping the season",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.249519,
+          "cand_fitness": 0.592012,
+          "hypothesis": "Replace the phase-locked template + slow AR(1) baseline with a **spectral-synthesis (random-phase Fourier) process** whose power spectrum is estimated directly from the detrended history, so each window is a phase-diverse, shape-realistic s",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.216481,
+          "cand_fitness": 1.148414,
+          "hypothesis": "Replace the AR(1) residual with a proper spectral-synthesis residual whose power spectrum is estimated from the detrended history (preserving the real PSD shape and ac1≈0.86), keep the seasonal template phase-coherent across p1/p2 harmonics",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.213665,
+          "cand_fitness": 0.571048,
+          "hypothesis": "Replace the double-AR(1) residual stack with a single spectral-synthesis residual whose power spectrum is estimated directly from the detrended real history (preserving real ac1≈0.86 and PSD shape), while keeping the phase-locked multi-harm",
+          "error": null
+        }
+      ]
+    },
+    "stage2": {
+      "group": "electricity_H_K20",
+      "dataset": "electricity_H",
+      "k_init": 20,
+      "n_target_synthetic": 30839,
+      "evolved_version": "v9a",
+      "stage1_visible_range": [
+        28051,
+        28950
+      ],
+      "test_region_start": 31252,
+      "models": {
+        "ColdStart_K_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.522746,
+            "std_mae": 0.554002,
+            "raw_mae": 272.6421,
+            "raw_rmse": 355.8172,
+            "dir_acc": 0.8194,
+            "per_channel_std_mse": [
+              0.52275
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.6425,
+                "std_mae": 0.622823
+              },
+              "mid": {
+                "std_mse": 0.481737,
+                "std_mae": 0.526593
+              },
+              "far": {
+                "std_mse": 0.483374,
+                "std_mae": 0.533297
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.509881,
+            "std_mae": 0.549461,
+            "raw_mae": 270.4073,
+            "raw_rmse": 351.4115,
+            "dir_acc": 0.8311,
+            "per_channel_std_mse": [
+              0.50988
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.628096,
+                "std_mae": 0.612108
+              },
+              "mid": {
+                "std_mse": 0.465967,
+                "std_mae": 0.525296
+              },
+              "far": {
+                "std_mse": 0.472731,
+                "std_mae": 0.53022
+              }
+            }
+          },
+          "n_train_real": 20,
+          "n_train_syn": 0,
+          "elapsed_sec": 15.74
+        },
+        "Stage1_Continuous_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.274694,
+            "std_mae": 0.383663,
+            "raw_mae": 188.8128,
+            "raw_rmse": 257.9325,
+            "dir_acc": 0.8672,
+            "per_channel_std_mse": [
+              0.27469
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.152724,
+                "std_mae": 0.30198
+              },
+              "mid": {
+                "std_mse": 0.260573,
+                "std_mae": 0.365469
+              },
+              "far": {
+                "std_mse": 0.342739,
+                "std_mae": 0.433601
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.255596,
+            "std_mae": 0.376623,
+            "raw_mae": 185.3481,
+            "raw_rmse": 248.8044,
+            "dir_acc": 0.8779,
+            "per_channel_std_mse": [
+              0.2556
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.159986,
+                "std_mae": 0.305658
+              },
+              "mid": {
+                "std_mse": 0.23435,
+                "std_mae": 0.359242
+              },
+              "far": {
+                "std_mse": 0.314023,
+                "std_mae": 0.420795
+              }
+            }
+          },
+          "n_train_real": 372,
+          "n_train_syn": 0,
+          "elapsed_sec": 1.18
+        },
+        "Agent_CodeEvo_FullScale_K": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.210489,
+            "std_mae": 0.341483,
+            "raw_mae": 168.0549,
+            "raw_rmse": 225.7857,
+            "dir_acc": 0.8785,
+            "per_channel_std_mse": [
+              0.21049
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.168673,
+                "std_mae": 0.317842
+              },
+              "mid": {
+                "std_mse": 0.226703,
+                "std_mae": 0.344951
+              },
+              "far": {
+                "std_mse": 0.223291,
+                "std_mae": 0.35157
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.199315,
+            "std_mae": 0.33728,
+            "raw_mae": 165.9861,
+            "raw_rmse": 219.7108,
+            "dir_acc": 0.8877,
+            "per_channel_std_mse": [
+              0.19931
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.174172,
+                "std_mae": 0.32466
+              },
+              "mid": {
+                "std_mse": 0.204014,
+                "std_mae": 0.337047
+              },
+              "far": {
+                "std_mse": 0.209537,
+                "std_mae": 0.343706
+              }
+            }
+          },
+          "n_train_real": 20,
+          "n_train_syn": 30839,
+          "elapsed_sec": 32.65
+        },
+        "Agent_CodeEvo_FullScale_Stage1": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.181634,
+            "std_mae": 0.309754,
+            "raw_mae": 152.4397,
+            "raw_rmse": 209.7396,
+            "dir_acc": 0.8874,
+            "per_channel_std_mse": [
+              0.18163
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.137448,
+                "std_mae": 0.283468
+              },
+              "mid": {
+                "std_mse": 0.201355,
+                "std_mae": 0.315566
+              },
+              "far": {
+                "std_mse": 0.193867,
+                "std_mae": 0.319991
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.168528,
+            "std_mae": 0.304289,
+            "raw_mae": 149.7502,
+            "raw_rmse": 202.0306,
+            "dir_acc": 0.897,
+            "per_channel_std_mse": [
+              0.16853
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.140255,
+                "std_mae": 0.288462
+              },
+              "mid": {
+                "std_mse": 0.176,
+                "std_mae": 0.306613
+              },
+              "far": {
+                "std_mse": 0.178928,
+                "std_mae": 0.31104
+              }
+            }
+          },
+          "n_train_real": 372,
+          "n_train_syn": 30839,
+          "elapsed_sec": 26.75
+        },
+        "Oracle_FullReal_5000": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.131962,
+            "std_mae": 0.241388,
+            "raw_mae": 118.7945,
+            "raw_rmse": 178.7748,
+            "dir_acc": 0.9058,
+            "per_channel_std_mse": [
+              0.13196
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.085161,
+                "std_mae": 0.21237
+              },
+              "mid": {
+                "std_mse": 0.156199,
+                "std_mae": 0.251289
+              },
+              "far": {
+                "std_mse": 0.143244,
+                "std_mae": 0.250946
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 3285,
+            "std_mse": 0.1195,
+            "std_mae": 0.236765,
+            "raw_mae": 116.5196,
+            "raw_rmse": 170.124,
+            "dir_acc": 0.9137,
+            "per_channel_std_mse": [
+              0.1195
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.085831,
+                "std_mae": 0.212121
+              },
+              "mid": {
+                "std_mse": 0.12727,
+                "std_mae": 0.239337
+              },
+              "far": {
+                "std_mse": 0.132449,
+                "std_mae": 0.247801
+              }
+            }
+          },
+          "n_train_real": 5000,
+          "n_train_syn": 0,
+          "elapsed_sec": 7.05
+        }
+      }
+    },
+    "stage2_improvements": {
+      "test_npy_100": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 59.73,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 33.88
+      },
+      "continuous_test_region": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 60.91,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 34.06
+      }
+    }
+  },
+  "ett1_15T_K10": {
+    "stage1": {
+      "n_steps": 12,
+      "baseline_overall": {
+        "count": 12,
+        "std_mse": 0.727089,
+        "std_mae": 0.610002,
+        "raw_mae": 2.6196,
+        "raw_rmse": 4.8772,
+        "raw_mse": 23.7869,
+        "dir_acc": 0.7254,
+        "bias_std": 0.0583,
+        "buckets": {
+          "near": {
+            "std_mse": 0.558169,
+            "std_mae": 0.541467,
+            "raw_mae": 2.1493,
+            "dir_acc": 0.7634
+          },
+          "mid": {
+            "std_mse": 0.703568,
+            "std_mae": 0.601391,
+            "raw_mae": 2.6304,
+            "dir_acc": 0.6563
+          },
+          "far": {
+            "std_mse": 0.823309,
+            "std_mae": 0.648576,
+            "raw_mae": 2.8493,
+            "dir_acc": 0.7409
+          }
+        }
+      },
+      "agent_overall": {
+        "count": 12,
+        "std_mse": 0.490231,
+        "std_mae": 0.492585,
+        "raw_mae": 2.0689,
+        "raw_rmse": 3.9515,
+        "raw_mse": 15.6141,
+        "dir_acc": 0.7542,
+        "bias_std": 0.0028,
+        "buckets": {
+          "near": {
+            "std_mse": 0.413542,
+            "std_mae": 0.457186,
+            "raw_mae": 1.8009,
+            "dir_acc": 0.8113
+          },
+          "mid": {
+            "std_mse": 0.445417,
+            "std_mae": 0.457187,
+            "raw_mae": 1.9583,
+            "dir_acc": 0.7088
+          },
+          "far": {
+            "std_mse": 0.550982,
+            "std_mae": 0.527983,
+            "raw_mae": 2.2582,
+            "dir_acc": 0.7484
+          }
+        }
+      },
+      "overall_improvement": {
+        "std_mse_improvement_pct": 32.58,
+        "std_mae_improvement_pct": 19.25,
+        "win_rate_mse": 1.0,
+        "step_wins_mse": 12
+      },
+      "phase_comparison": {
+        "early": {
+          "baseline_std_mse": 0.684866,
+          "agent_std_mse": 0.490884,
+          "std_mse_improvement_pct": 28.32
+        },
+        "mid": {
+          "baseline_std_mse": 0.836354,
+          "agent_std_mse": 0.602324,
+          "std_mse_improvement_pct": 27.98
+        },
+        "late": {
+          "baseline_std_mse": 0.660047,
+          "agent_std_mse": 0.377484,
+          "std_mse_improvement_pct": 42.81
+        }
+      },
+      "step_std_mse": {
+        "baseline": [
+          0.54162,
+          0.79226,
+          0.79015,
+          0.61543,
+          0.82137,
+          0.92917,
+          0.7934,
+          0.80148,
+          0.89328,
+          0.67731,
+          0.60721,
+          0.46238
+        ],
+        "agent": [
+          0.53501,
+          0.48037,
+          0.45617,
+          0.49199,
+          0.55359,
+          0.61047,
+          0.70366,
+          0.54157,
+          0.5531,
+          0.4449,
+          0.2599,
+          0.25204
+        ]
+      }
+    },
+    "evolution_summary": {
+      "accepted_versions": [
+        "v0",
+        "v1a",
+        "v2b"
+      ],
+      "n_accepted": 2,
+      "final_selected_version": "v2b",
+      "final_causal_backtest_scores": {
+        "v0": 6.65791,
+        "v1a": 0.940066,
+        "v2b": 0.783609
+      },
+      "archive": [
+        {
+          "step": 1,
+          "candidate_id": "v1a",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 1.944338,
+          "cand_fitness": 0.303331,
+          "hypothesis": "Replace bootstrap with a fully synthetic, vectorized generative model: per-window random baseline offsets, random primary/secondary phase, amplitude modulation, and a smooth AR(1)-driven slow trend plus seasonal harmonics, so windows are i.",
+          "error": null
+        },
+        {
+          "step": 1,
+          "candidate_id": "v1b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 1.944338,
+          "cand_fitness": 0.31281,
+          "hypothesis": "Replace bootstrap with a parametric stochastic synthesis: per-window random phase, random baseline offset, random amplitude, and a smooth AR(1)-like trend + dual-period harmonic seasonal + stochastic noise, all generated i.i.d. across windo",
+          "error": null
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2a",
+          "mode": "refine",
+          "status": "ERROR",
+          "incumbent_fitness": 0.303489,
+          "cand_fitness": null,
+          "hypothesis": "Replace the single sinusoid + dominant AR(1) with a multi-harmonic seasonal basis (fundamental + 2nd/3rd harmonics at p1, plus p2) whose amplitudes are fit per-channel from the causal history via least squares, combined with a *weaker* AR(1",
+          "error": "repair_failed: ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (64,528,2)->(64,528,newaxis,2) (7,2)->(2,7)  (initial: ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (64,528,2)->(64,528,newaxis,2) (7,2)->(2,7) )"
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2b",
+          "mode": "explore",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 0.303489,
+          "cand_fitness": 0.236538,
+          "hypothesis": "Replace the sinusoidal+AR template with a data-driven, vectorized generative model that (1) estimates a per-channel diurnal waveform (mean daily profile + its harmonics) directly from the causal history and resamples it with random phase/am",
+          "error": null
+        },
+        {
+          "step": 3,
+          "candidate_id": "v3",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.498275,
+          "cand_fitness": 0.85732,
+          "hypothesis": "Replacing the single sinusoid + dominant AR(1) with (a) a data-driven multi-harmonic seasonal basis fit per channel from the causal history (fundamental + harmonics at p1 and p2, with per-window random phase/amplitude), (b) a proper AR(1) t",
+          "error": null
+        },
+        {
+          "step": 4,
+          "candidate_id": "v4",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.712387,
+          "cand_fitness": 0.712853,
+          "hypothesis": "Replace the fixed-strength OU + random-phase daily profile with (a) a per-channel data-driven seasonal waveform whose amplitude is calibrated to the *observed* ac_p1 (so weak/negative-seasonality channels like ch4–ch6 get near-zero or sign-",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.622844,
+          "cand_fitness": 0.822472,
+          "hypothesis": "Fit a per-channel multi-harmonic seasonal basis (fundamental + 2nd/3rd harmonics at p1, plus p2) directly from the causal history via least squares, then generate windows as a correlated OU slow trend (matched to observed ac1 and slow_ma_va",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.622844,
+          "cand_fitness": 0.888721,
+          "hypothesis": "Build windows as a single continuous state-space trajectory per channel sampled from a *jointly-conditioned* linear-Gaussian process (spectral synthesis): draw a random Fourier-phase realization of a per-channel spectral density estimated f",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.546222,
+          "cand_fitness": 0.60135,
+          "hypothesis": "Anchor each window's seasonal phase to the actual causal phase at `start_idx` (with small jitter) and calibrate per-channel seasonal amplitude to the *observed* ac_p1 (so weak/negative-seasonality channels get near-zero or sign-corrected se",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.546222,
+          "cand_fitness": 1.045201,
+          "hypothesis": "Replace the \"profile + sinusoid + OU\" additive template with a **single continuous Gaussian-process trajectory** per window per channel, synthesized by spectral (Fourier-domain) sampling of a per-channel PSD estimated directly from the caus",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.594119,
+          "cand_fitness": 1.818588,
+          "hypothesis": "Replace the additive \"profile + sinusoid + OU + noise\" template with a **single continuous Gaussian-process trajectory per window per channel**, synthesized by spectral (Fourier-domain) sampling of a per-channel PSD estimated directly from ",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.594119,
+          "cand_fitness": 1.030202,
+          "hypothesis": "Replace the additive template with a **per-channel spectral Gaussian-process trajectory** synthesized by inverse-FFT from a PSD estimated directly from the causal history (Welch-style, with phase randomization per window), which by construc",
+          "error": null
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.763597,
+          "cand_fitness": 1.304353,
+          "hypothesis": "Replace the additive template with a single continuous per-channel Gaussian-process trajectory synthesized by inverse-FFT from a per-channel PSD estimated from the causal history (Welch-style), with cross-channel correlation imposed via a s",
+          "error": null
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.763597,
+          "cand_fitness": 1.225246,
+          "hypothesis": "Replace the additive template with a single continuous per-window stochastic process sampled in the frequency domain from a per-channel PSD estimated causally (Welch-averaged periodogram with log-frequency smoothing plus a fitted AR(1)/OU l",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.791872,
+          "cand_fitness": 1.111843,
+          "hypothesis": "Replace the additive template with a single continuous per-channel GP trajectory synthesized by inverse-FFT from a causally-estimated per-channel PSD (Welch periodogram with log-frequency smoothing), with cross-channel correlation imposed v",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.791872,
+          "cand_fitness": 1.823233,
+          "hypothesis": "Replace the additive template with a single continuous multivariate Gaussian-process trajectory per window, synthesized in the frequency domain from a causally-estimated cross-spectral density matrix (Welch-averaged per-channel periodograms",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.742739,
+          "cand_fitness": 1.184281,
+          "hypothesis": "Replace the additive template with a single continuous per-channel Gaussian-process trajectory synthesized by inverse-FFT from a per-channel PSD that is *directly calibrated* to match the observed lag-1 and lag-p1 autocorrelations (via a tw",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.742739,
+          "cand_fitness": 0.815792,
+          "hypothesis": "Replace the additive template with a per-channel **state-space AR(2) process** whose two complex poles are fit directly from the causal history (matched to observed ac1 and ac_p1 sign/magnitude), driven by a cross-channel-correlated innovat",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.783609,
+          "cand_fitness": 1.176796,
+          "hypothesis": "Generate each window as one continuous trajectory from a per-channel AR(2) process whose complex poles are fit to the observed `ac1` and `ac_p1` (so seasonal autocorrelation sign/magnitude matches reality), driven by cross-channel-correlate",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.783609,
+          "cand_fitness": 1.48677,
+          "hypothesis": "Replace the additive template with a single continuous per-channel Gaussian-process trajectory sampled in the frequency domain from a per-channel PSD that is *directly calibrated* to the observed ac1, ac_p1, and slow-MA-variance-ratio (via ",
+          "error": null
+        }
+      ]
+    },
+    "stage2": {
+      "group": "ett1_15T_K10",
+      "dataset": "ett1_15T",
+      "k_init": 10,
+      "n_target_synthetic": 44282,
+      "evolved_version": "v2b",
+      "stage1_visible_range": [
+        40000,
+        40889
+      ],
+      "test_region_start": 44709,
+      "models": {
+        "ColdStart_K_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 1.145242,
+            "std_mae": 0.830675,
+            "raw_mae": 3.1513,
+            "raw_rmse": 5.2395,
+            "dir_acc": 0.6704,
+            "per_channel_std_mse": [
+              1.33508,
+              1.07775,
+              1.37515,
+              0.62514,
+              1.25524,
+              1.43087,
+              0.91746
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 1.158677,
+                "std_mae": 0.8383
+              },
+              "mid": {
+                "std_mse": 1.284029,
+                "std_mae": 0.873495
+              },
+              "far": {
+                "std_mse": 1.069131,
+                "std_mae": 0.805452
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 1.141231,
+            "std_mae": 0.827178,
+            "raw_mae": 3.1177,
+            "raw_rmse": 5.1786,
+            "dir_acc": 0.6648,
+            "per_channel_std_mse": [
+              1.29813,
+              1.05397,
+              1.34491,
+              0.596,
+              1.30628,
+              1.48921,
+              0.90012
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 1.127515,
+                "std_mae": 0.818993
+              },
+              "mid": {
+                "std_mse": 1.23737,
+                "std_mae": 0.85246
+              },
+              "far": {
+                "std_mse": 1.10002,
+                "std_mae": 0.81863
+              }
+            }
+          },
+          "n_train_real": 10,
+          "n_train_syn": 0,
+          "elapsed_sec": 6.67
+        },
+        "Stage1_Continuous_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.61308,
+            "std_mae": 0.601407,
+            "raw_mae": 2.2048,
+            "raw_rmse": 3.6905,
+            "dir_acc": 0.727,
+            "per_channel_std_mse": [
+              0.64581,
+              0.5564,
+              0.68289,
+              0.33705,
+              0.75032,
+              0.85191,
+              0.46719
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.358147,
+                "std_mae": 0.43257
+              },
+              "mid": {
+                "std_mse": 0.612333,
+                "std_mae": 0.614783
+              },
+              "far": {
+                "std_mse": 0.740919,
+                "std_mae": 0.679138
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.612331,
+            "std_mae": 0.601201,
+            "raw_mae": 2.1742,
+            "raw_rmse": 3.6186,
+            "dir_acc": 0.7224,
+            "per_channel_std_mse": [
+              0.60802,
+              0.56179,
+              0.64729,
+              0.33013,
+              0.77968,
+              0.8866,
+              0.47281
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.348125,
+                "std_mae": 0.428544
+              },
+              "mid": {
+                "std_mse": 0.585736,
+                "std_mae": 0.604222
+              },
+              "far": {
+                "std_mse": 0.757731,
+                "std_mae": 0.686018
+              }
+            }
+          },
+          "n_train_real": 362,
+          "n_train_syn": 0,
+          "elapsed_sec": 2.42
+        },
+        "Agent_CodeEvo_FullScale_K": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.368369,
+            "std_mae": 0.420295,
+            "raw_mae": 1.6336,
+            "raw_rmse": 3.166,
+            "dir_acc": 0.7771,
+            "per_channel_std_mse": [
+              0.57073,
+              0.29945,
+              0.5785,
+              0.23783,
+              0.54121,
+              0.2157,
+              0.13517
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.29434,
+                "std_mae": 0.364804
+              },
+              "mid": {
+                "std_mse": 0.373807,
+                "std_mae": 0.417259
+              },
+              "far": {
+                "std_mse": 0.402664,
+                "std_mae": 0.449558
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.347642,
+            "std_mae": 0.410471,
+            "raw_mae": 1.5726,
+            "raw_rmse": 3.0098,
+            "dir_acc": 0.7811,
+            "per_channel_std_mse": [
+              0.51029,
+              0.29985,
+              0.51687,
+              0.2377,
+              0.52763,
+              0.20967,
+              0.13149
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.272375,
+                "std_mae": 0.354749
+              },
+              "mid": {
+                "std_mse": 0.33384,
+                "std_mae": 0.399
+              },
+              "far": {
+                "std_mse": 0.392177,
+                "std_mae": 0.444068
+              }
+            }
+          },
+          "n_train_real": 10,
+          "n_train_syn": 44282,
+          "elapsed_sec": 92.03
+        },
+        "Agent_CodeEvo_FullScale_Stage1": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.365264,
+            "std_mae": 0.418017,
+            "raw_mae": 1.6234,
+            "raw_rmse": 3.1476,
+            "dir_acc": 0.7804,
+            "per_channel_std_mse": [
+              0.56493,
+              0.29659,
+              0.57121,
+              0.23534,
+              0.54283,
+              0.21303,
+              0.13293
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.292872,
+                "std_mae": 0.362839
+              },
+              "mid": {
+                "std_mse": 0.3672,
+                "std_mae": 0.412932
+              },
+              "far": {
+                "std_mse": 0.400491,
+                "std_mae": 0.448149
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.344987,
+            "std_mae": 0.408271,
+            "raw_mae": 1.5652,
+            "raw_rmse": 2.9967,
+            "dir_acc": 0.7821,
+            "per_channel_std_mse": [
+              0.50652,
+              0.29695,
+              0.51268,
+              0.23639,
+              0.52708,
+              0.20636,
+              0.12894
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.271963,
+                "std_mae": 0.353613
+              },
+              "mid": {
+                "std_mse": 0.327148,
+                "std_mae": 0.39362
+              },
+              "far": {
+                "std_mse": 0.390418,
+                "std_mae": 0.442927
+              }
+            }
+          },
+          "n_train_real": 362,
+          "n_train_syn": 44282,
+          "elapsed_sec": 95.5
+        },
+        "Oracle_FullReal_5000": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.363856,
+            "std_mae": 0.421568,
+            "raw_mae": 1.5928,
+            "raw_rmse": 3.0474,
+            "dir_acc": 0.7844,
+            "per_channel_std_mse": [
+              0.53931,
+              0.33247,
+              0.53681,
+              0.25533,
+              0.54388,
+              0.23801,
+              0.10119
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.286862,
+                "std_mae": 0.359327
+              },
+              "mid": {
+                "std_mse": 0.352161,
+                "std_mae": 0.407271
+              },
+              "far": {
+                "std_mse": 0.4082,
+                "std_mae": 0.459838
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.348048,
+            "std_mae": 0.415814,
+            "raw_mae": 1.552,
+            "raw_rmse": 2.9199,
+            "dir_acc": 0.7794,
+            "per_channel_std_mse": [
+              0.48778,
+              0.34503,
+              0.49201,
+              0.26751,
+              0.51928,
+              0.22767,
+              0.09706
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.265775,
+                "std_mae": 0.352939
+              },
+              "mid": {
+                "std_mse": 0.323259,
+                "std_mae": 0.394615
+              },
+              "far": {
+                "std_mse": 0.401579,
+                "std_mae": 0.45785
+              }
+            }
+          },
+          "n_train_real": 5000,
+          "n_train_syn": 0,
+          "elapsed_sec": 10.06
+        }
+      }
+    },
+    "stage2_improvements": {
+      "test_npy_100": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 67.83,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 40.42
+      },
+      "continuous_test_region": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 69.54,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 43.66
+      }
+    }
+  },
+  "ett1_15T_K20": {
+    "stage1": {
+      "n_steps": 12,
+      "baseline_overall": {
+        "count": 12,
+        "std_mse": 0.69074,
+        "std_mae": 0.596967,
+        "raw_mae": 2.5693,
+        "raw_rmse": 4.7491,
+        "raw_mse": 22.5537,
+        "dir_acc": 0.7164,
+        "bias_std": 0.0651,
+        "buckets": {
+          "near": {
+            "std_mse": 0.503473,
+            "std_mae": 0.507062,
+            "raw_mae": 2.0914,
+            "dir_acc": 0.6991
+          },
+          "mid": {
+            "std_mse": 0.623534,
+            "std_mae": 0.572276,
+            "raw_mae": 2.4436,
+            "dir_acc": 0.7411
+          },
+          "far": {
+            "std_mse": 0.817976,
+            "std_mae": 0.654266,
+            "raw_mae": 2.8711,
+            "dir_acc": 0.7127
+          }
+        }
+      },
+      "agent_overall": {
+        "count": 12,
+        "std_mse": 0.567705,
+        "std_mae": 0.537295,
+        "raw_mae": 2.273,
+        "raw_rmse": 4.3092,
+        "raw_mse": 18.5691,
+        "dir_acc": 0.7259,
+        "bias_std": 0.0297,
+        "buckets": {
+          "near": {
+            "std_mse": 0.449264,
+            "std_mae": 0.477981,
+            "raw_mae": 1.9333,
+            "dir_acc": 0.6962
+          },
+          "mid": {
+            "std_mse": 0.542976,
+            "std_mae": 0.5246,
+            "raw_mae": 2.2644,
+            "dir_acc": 0.7401
+          },
+          "far": {
+            "std_mse": 0.63929,
+            "std_mae": 0.573299,
+            "raw_mae": 2.4471,
+            "dir_acc": 0.7338
+          }
+        }
+      },
+      "overall_improvement": {
+        "std_mse_improvement_pct": 17.81,
+        "std_mae_improvement_pct": 10.0,
+        "win_rate_mse": 0.8333,
+        "step_wins_mse": 10
+      },
+      "phase_comparison": {
+        "early": {
+          "baseline_std_mse": 0.654429,
+          "agent_std_mse": 0.530205,
+          "std_mse_improvement_pct": 18.98
+        },
+        "mid": {
+          "baseline_std_mse": 0.843708,
+          "agent_std_mse": 0.734861,
+          "std_mse_improvement_pct": 12.9
+        },
+        "late": {
+          "baseline_std_mse": 0.574084,
+          "agent_std_mse": 0.438049,
+          "std_mse_improvement_pct": 23.7
+        }
+      },
+      "step_std_mse": {
+        "baseline": [
+          0.55226,
+          0.70614,
+          0.70068,
+          0.65863,
+          0.90972,
+          0.84332,
+          0.73623,
+          0.88556,
+          0.69281,
+          0.6238,
+          0.58731,
+          0.39241
+        ],
+        "agent": [
+          0.57927,
+          0.58971,
+          0.45582,
+          0.49602,
+          0.71456,
+          0.79624,
+          0.72138,
+          0.70726,
+          0.59193,
+          0.45238,
+          0.31206,
+          0.39582
+        ]
+      }
+    },
+    "evolution_summary": {
+      "accepted_versions": [
+        "v0",
+        "v1a",
+        "v3",
+        "v4"
+      ],
+      "n_accepted": 3,
+      "final_selected_version": "v4",
+      "final_causal_backtest_scores": {
+        "v0": 6.59906,
+        "v1a": 0.931136,
+        "v3": 0.978526,
+        "v4": 0.908856
+      },
+      "archive": [
+        {
+          "step": 1,
+          "candidate_id": "v1a",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 3.273722,
+          "cand_fitness": 0.196416,
+          "hypothesis": "Replace bootstrap with a parametric generative model that decomposes each channel into a smooth trend (random-walk / OU baseline with random offset), a seasonal component at p1 and p2 with per-window random phase and amplitude, and small AR",
+          "error": null
+        },
+        {
+          "step": 1,
+          "candidate_id": "v1b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 3.273722,
+          "cand_fitness": 0.775692,
+          "hypothesis": "Replace bootstrap with a fully parametric, per-window i.i.d. generative model: a smooth low-rank latent (shared across channels) driving per-channel AR(1)-style colored noise plus explicit p1/p2 sinusoids with per-window random phase/amplit",
+          "error": null
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2a",
+          "mode": "refine",
+          "status": "ERROR",
+          "incumbent_fitness": 0.31801,
+          "cand_fitness": null,
+          "hypothesis": "Replace the deterministic sinusoid + smoothed RW with a per-channel stochastic seasonal process (random-phase sinusoid whose amplitude is drawn from the empirical p1-correlation strength, plus a slow OU baseline with realistic ac1) and a sh",
+          "error": "repair_failed: ValueError: input operand has more dimensions than allowed by the axis remapping (initial: ValueError: Expected shape (64, 528, 7), got (1, 1, 64, 528, 7))"
+        },
+        {
+          "step": 2,
+          "candidate_id": "v2b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.31801,
+          "cand_fitness": 0.829897,
+          "hypothesis": "Replace the sinusoid+AR template with a *residual-bootstrap + low-rank cross-channel latent* generator: sample real residual blocks from `history_norm` (preserving realistic ACF/PSD/p1 structure and cross-channel correlations), then overlay",
+          "error": null
+        },
+        {
+          "step": 3,
+          "candidate_id": "v3",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 0.637055,
+          "cand_fitness": 0.619437,
+          "hypothesis": "Replace the fixed-φ AR(1) + independent-channel sinusoids with (a) a shared low-rank latent driving cross-channel correlation, (b) per-channel AR(2) colored noise whose φ is fit to each channel's real ac1/ac_p1 so high-frequency structure m",
+          "error": null
+        },
+        {
+          "step": 4,
+          "candidate_id": "v4",
+          "mode": "refine",
+          "status": "ACCEPTED",
+          "incumbent_fitness": 0.890417,
+          "cand_fitness": 0.740314,
+          "hypothesis": "Fit per-channel AR(2) coefficients from the visible history's autocorrelation at lags 1 and p1 (so channels with weak p1 seasonality get weak sinusoids and stronger colored noise), drive cross-channel correlation through a shared low-rank l",
+          "error": null
+        },
+        {
+          "step": 5,
+          "candidate_id": "v5",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.645412,
+          "cand_fitness": 0.645412,
+          "hypothesis": "Generate each window as a *single continuous trajectory* drawn from a per-channel AR(2)+seasonal process whose coefficients are fit to the real ACF at lags 1, 2, and p1 (so p1 sign/strength is preserved), with a shared low-rank latent for c",
+          "error": null
+        },
+        {
+          "step": 6,
+          "candidate_id": "v6",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.628885,
+          "cand_fitness": 0.849602,
+          "hypothesis": "Fit per-channel AR(2) coefficients directly from the real ACF at lags 1 and p1 (so p1 sign/strength is inherited from the data rather than forced by sinusoids), keep a shared low-rank latent for cross-channel correlation, and add a *separat",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.668211,
+          "cand_fitness": 1.05259,
+          "hypothesis": "Generate each window as a single continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), driven by a shared low-rank cross-",
+          "error": null
+        },
+        {
+          "step": 7,
+          "candidate_id": "v7b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.668211,
+          "cand_fitness": 0.986756,
+          "hypothesis": "Replace the additive sinusoid+AR+OU template with a *spectral synthesis* design: estimate each channel's full PSD and cross-channel coherence from `history_norm`, then generate windows by inverse-FFT of a shared random-phase latent filtered",
+          "error": null
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.77414,
+          "cand_fitness": 0.797949,
+          "hypothesis": "Generate each window as a single continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), driven by a shared low-rank cross-",
+          "error": null
+        },
+        {
+          "step": 8,
+          "candidate_id": "v8b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.77414,
+          "cand_fitness": 1.610165,
+          "hypothesis": "Replace the additive sinusoid+AR+OU template with a **spectral synthesis** design: estimate each channel's full PSD and cross-channel coherence from `history_norm`, then generate windows by inverse-FFT of a shared random-phase latent filter",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.809876,
+          "cand_fitness": 0.809876,
+          "hypothesis": "Generate each window as one continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), driven by a shared low-rank cross-chann",
+          "error": null
+        },
+        {
+          "step": 9,
+          "candidate_id": "v9b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.809876,
+          "cand_fitness": 1.46824,
+          "hypothesis": "Replace the additive template with a **residual-bootstrap + per-window random-phase spectral warp**: sample real contiguous residual blocks from `history_norm` (preserving true ACF/PSD/p1 sign/cross-channel correlation), then apply per-wind",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.817527,
+          "cand_fitness": 1.213937,
+          "hypothesis": "Generate each window as one continuous trajectory from a per-channel AR(2) process whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited rather than forced by sinusoids), driven by a shared l",
+          "error": null
+        },
+        {
+          "step": 10,
+          "candidate_id": "v10b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.817527,
+          "cand_fitness": 1.412702,
+          "hypothesis": "Replace the additive sinusoid+AR template with a **causal spectral synthesis** that (a) estimates each channel's full real PSD and lag-1..p1 ACF from `history_norm`, (b) synthesizes each window as a single continuous trajectory via inverse-",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11a",
+          "mode": "refine",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.908856,
+          "cand_fitness": 1.299669,
+          "hypothesis": "Build each window as one continuous trajectory from a per-channel AR(2) whose coefficients are fit directly to the real ACF at lags 1 and p1 (so p1 sign/strength is inherited, not imposed), plus a per-channel slow OU trend scaled to the rea",
+          "error": null
+        },
+        {
+          "step": 11,
+          "candidate_id": "v11b",
+          "mode": "explore",
+          "status": "REJECTED",
+          "incumbent_fitness": 0.908856,
+          "cand_fitness": 1.248449,
+          "hypothesis": "Replace the additive sinusoid+AR template with a **causal residual-bootstrap + per-window random-phase spectral warp**: sample real contiguous residual blocks from `history_norm` (preserving true ACF/PSD/p1 sign/cross-channel correlation), ",
+          "error": null
+        }
+      ]
+    },
+    "stage2": {
+      "group": "ett1_15T_K20",
+      "dataset": "ett1_15T",
+      "k_init": 20,
+      "n_target_synthetic": 44282,
+      "evolved_version": "v4",
+      "stage1_visible_range": [
+        40000,
+        40899
+      ],
+      "test_region_start": 44709,
+      "models": {
+        "ColdStart_K_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 1.196499,
+            "std_mae": 0.847367,
+            "raw_mae": 3.1855,
+            "raw_rmse": 5.2622,
+            "dir_acc": 0.6784,
+            "per_channel_std_mse": [
+              1.26698,
+              1.15998,
+              1.33285,
+              0.67525,
+              1.25356,
+              1.59744,
+              1.08943
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 1.232935,
+                "std_mae": 0.860787
+              },
+              "mid": {
+                "std_mse": 1.599687,
+                "std_mae": 0.983674
+              },
+              "far": {
+                "std_mse": 0.976687,
+                "std_mae": 0.772504
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 1.186771,
+            "std_mae": 0.841901,
+            "raw_mae": 3.155,
+            "raw_rmse": 5.214,
+            "dir_acc": 0.6738,
+            "per_channel_std_mse": [
+              1.2411,
+              1.1079,
+              1.31648,
+              0.62829,
+              1.2927,
+              1.65535,
+              1.06558
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 1.195411,
+                "std_mae": 0.840862
+              },
+              "mid": {
+                "std_mse": 1.550492,
+                "std_mae": 0.963008
+              },
+              "far": {
+                "std_mse": 1.000591,
+                "std_mae": 0.781868
+              }
+            }
+          },
+          "n_train_real": 20,
+          "n_train_syn": 0,
+          "elapsed_sec": 6.69
+        },
+        "Stage1_Continuous_Baseline": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.632943,
+            "std_mae": 0.614876,
+            "raw_mae": 2.2328,
+            "raw_rmse": 3.6902,
+            "dir_acc": 0.7235,
+            "per_channel_std_mse": [
+              0.62836,
+              0.5807,
+              0.66917,
+              0.35326,
+              0.77239,
+              0.92388,
+              0.50283
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.369333,
+                "std_mae": 0.446369
+              },
+              "mid": {
+                "std_mse": 0.59785,
+                "std_mae": 0.606944
+              },
+              "far": {
+                "std_mse": 0.782294,
+                "std_mae": 0.703095
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.629048,
+            "std_mae": 0.614433,
+            "raw_mae": 2.2041,
+            "raw_rmse": 3.614,
+            "dir_acc": 0.7167,
+            "per_channel_std_mse": [
+              0.58776,
+              0.58345,
+              0.63237,
+              0.33883,
+              0.79059,
+              0.96082,
+              0.50951
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.360356,
+                "std_mae": 0.444722
+              },
+              "mid": {
+                "std_mse": 0.563581,
+                "std_mae": 0.593071
+              },
+              "far": {
+                "std_mse": 0.796127,
+                "std_mae": 0.70997
+              }
+            }
+          },
+          "n_train_real": 372,
+          "n_train_syn": 0,
+          "elapsed_sec": 2.46
+        },
+        "Agent_CodeEvo_FullScale_K": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.454318,
+            "std_mae": 0.491503,
+            "raw_mae": 1.9208,
+            "raw_rmse": 3.4775,
+            "dir_acc": 0.7568,
+            "per_channel_std_mse": [
+              0.70369,
+              0.36662,
+              0.69214,
+              0.28408,
+              0.71281,
+              0.27275,
+              0.14815
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.400832,
+                "std_mae": 0.448108
+              },
+              "mid": {
+                "std_mse": 0.449048,
+                "std_mae": 0.482897
+              },
+              "far": {
+                "std_mse": 0.483696,
+                "std_mae": 0.517503
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.446114,
+            "std_mae": 0.490414,
+            "raw_mae": 1.8871,
+            "raw_rmse": 3.3665,
+            "dir_acc": 0.751,
+            "per_channel_std_mse": [
+              0.65089,
+              0.39131,
+              0.64116,
+              0.30301,
+              0.71222,
+              0.27287,
+              0.15134
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.391591,
+                "std_mae": 0.449773
+              },
+              "mid": {
+                "std_mse": 0.420947,
+                "std_mae": 0.472496
+              },
+              "far": {
+                "std_mse": 0.485959,
+                "std_mae": 0.519693
+              }
+            }
+          },
+          "n_train_real": 20,
+          "n_train_syn": 44282,
+          "elapsed_sec": 95.79
+        },
+        "Agent_CodeEvo_FullScale_Stage1": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.43966,
+            "std_mae": 0.4829,
+            "raw_mae": 1.8818,
+            "raw_rmse": 3.4136,
+            "dir_acc": 0.7605,
+            "per_channel_std_mse": [
+              0.6777,
+              0.35512,
+              0.66771,
+              0.27283,
+              0.69368,
+              0.26876,
+              0.14182
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.387158,
+                "std_mae": 0.439309
+              },
+              "mid": {
+                "std_mse": 0.443759,
+                "std_mae": 0.480004
+              },
+              "far": {
+                "std_mse": 0.463861,
+                "std_mae": 0.506142
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.430569,
+            "std_mae": 0.480863,
+            "raw_mae": 1.8471,
+            "raw_rmse": 3.3068,
+            "dir_acc": 0.7561,
+            "per_channel_std_mse": [
+              0.62787,
+              0.37495,
+              0.61842,
+              0.28841,
+              0.68873,
+              0.26881,
+              0.14679
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.377816,
+                "std_mae": 0.441296
+              },
+              "mid": {
+                "std_mse": 0.410113,
+                "std_mae": 0.465318
+              },
+              "far": {
+                "std_mse": 0.467174,
+                "std_mae": 0.508419
+              }
+            }
+          },
+          "n_train_real": 372,
+          "n_train_syn": 44282,
+          "elapsed_sec": 98.59
+        },
+        "Oracle_FullReal_5000": {
+          "test_npy_100": {
+            "n_windows": 100,
+            "std_mse": 0.363856,
+            "std_mae": 0.421568,
+            "raw_mae": 1.5928,
+            "raw_rmse": 3.0474,
+            "dir_acc": 0.7844,
+            "per_channel_std_mse": [
+              0.53931,
+              0.33247,
+              0.53681,
+              0.25533,
+              0.54388,
+              0.23801,
+              0.10119
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.286862,
+                "std_mae": 0.359327
+              },
+              "mid": {
+                "std_mse": 0.352161,
+                "std_mae": 0.407271
+              },
+              "far": {
+                "std_mse": 0.4082,
+                "std_mae": 0.459838
+              }
+            }
+          },
+          "continuous_test_region": {
+            "n_windows": 4764,
+            "std_mse": 0.348048,
+            "std_mae": 0.415814,
+            "raw_mae": 1.552,
+            "raw_rmse": 2.9199,
+            "dir_acc": 0.7794,
+            "per_channel_std_mse": [
+              0.48778,
+              0.34503,
+              0.49201,
+              0.26751,
+              0.51928,
+              0.22767,
+              0.09706
+            ],
+            "buckets": {
+              "near": {
+                "std_mse": 0.265775,
+                "std_mae": 0.352939
+              },
+              "mid": {
+                "std_mse": 0.323259,
+                "std_mae": 0.394615
+              },
+              "far": {
+                "std_mse": 0.401579,
+                "std_mae": 0.45785
+              }
+            }
+          },
+          "n_train_real": 5000,
+          "n_train_syn": 0,
+          "elapsed_sec": 10.13
+        }
+      }
+    },
+    "stage2_improvements": {
+      "test_npy_100": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 62.03,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 30.54
+      },
+      "continuous_test_region": {
+        "fullscale_K_vs_ColdStartK_mse_pct": 62.41,
+        "fullscale_Stage1_vs_Stage1Base_mse_pct": 31.55
+      }
+    }
+  }
+}

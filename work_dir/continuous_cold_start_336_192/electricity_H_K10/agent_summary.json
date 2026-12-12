@@ -1,0 +1,182 @@
+{
+  "n_steps": 18,
+  "norm_scale": [
+    492.131859
+  ],
+  "overall": {
+    "count": 18,
+    "std_mse": 0.241269,
+    "std_mae": 0.390513,
+    "raw_mae": 192.184,
+    "raw_rmse": 241.731,
+    "raw_mse": 58433.8776,
+    "dir_acc": 0.9077,
+    "bias_std": -0.0288,
+    "buckets": {
+      "near": {
+        "std_mse": 0.195639,
+        "std_mae": 0.356142,
+        "raw_mae": 175.2687,
+        "dir_acc": 0.9225
+      },
+      "mid": {
+        "std_mse": 0.276741,
+        "std_mae": 0.423009,
+        "raw_mae": 208.1762,
+        "dir_acc": 0.8993
+      },
+      "far": {
+        "std_mse": 0.246348,
+        "std_mae": 0.391451,
+        "raw_mae": 192.6456,
+        "dir_acc": 0.9045
+      }
+    }
+  },
+  "phases": {
+    "early": {
+      "count": 6,
+      "std_mse": 0.26497,
+      "std_mae": 0.399404,
+      "raw_mae": 196.5596,
+      "raw_rmse": 253.3261,
+      "raw_mse": 64174.1027,
+      "dir_acc": 0.9167,
+      "bias_std": -0.2366,
+      "buckets": {
+        "near": {
+          "std_mse": 0.143801,
+          "std_mae": 0.307878,
+          "raw_mae": 151.5168,
+          "dir_acc": 0.9236
+        },
+        "mid": {
+          "std_mse": 0.295,
+          "std_mae": 0.426793,
+          "raw_mae": 210.0386,
+          "dir_acc": 0.9201
+        },
+        "far": {
+          "std_mse": 0.31054,
+          "std_mae": 0.431473,
+          "raw_mae": 212.3415,
+          "dir_acc": 0.9115
+        }
+      }
+    },
+    "mid": {
+      "count": 6,
+      "std_mse": 0.218161,
+      "std_mae": 0.37659,
+      "raw_mae": 185.3321,
+      "raw_rmse": 229.8634,
+      "raw_mse": 52837.193,
+      "dir_acc": 0.9375,
+      "bias_std": 0.0023,
+      "buckets": {
+        "near": {
+          "std_mse": 0.200548,
+          "std_mae": 0.357033,
+          "raw_mae": 175.7074,
+          "dir_acc": 0.9479
+        },
+        "mid": {
+          "std_mse": 0.252635,
+          "std_mae": 0.404592,
+          "raw_mae": 199.1125,
+          "dir_acc": 0.9514
+        },
+        "far": {
+          "std_mse": 0.20973,
+          "std_mae": 0.372368,
+          "raw_mae": 183.2542,
+          "dir_acc": 0.9253
+        }
+      }
+    },
+    "late": {
+      "count": 6,
+      "std_mse": 0.240677,
+      "std_mae": 0.395545,
+      "raw_mae": 194.6604,
+      "raw_rmse": 241.4339,
+      "raw_mse": 58290.3372,
+      "dir_acc": 0.8689,
+      "bias_std": 0.1479,
+      "buckets": {
+        "near": {
+          "std_mse": 0.242569,
+          "std_mae": 0.403513,
+          "raw_mae": 198.5817,
+          "dir_acc": 0.8958
+        },
+        "mid": {
+          "std_mse": 0.282587,
+          "std_mae": 0.437642,
+          "raw_mae": 215.3774,
+          "dir_acc": 0.8264
+        },
+        "far": {
+          "std_mse": 0.218775,
+          "std_mae": 0.370513,
+          "raw_mae": 182.3412,
+          "dir_acc": 0.8767
+        }
+      }
+    }
+  },
+  "agent_synth_diagnostic": {
+    "count": 18,
+    "std_mse": 0.238081,
+    "std_mae": 0.390483,
+    "raw_mae": 192.1691,
+    "raw_rmse": 240.1289,
+    "raw_mse": 57661.8715,
+    "dir_acc": 0.906,
+    "bias_std": -0.0232,
+    "buckets": {
+      "near": {
+        "std_mse": 0.185122,
+        "std_mae": 0.349027,
+        "raw_mae": 171.7674,
+        "dir_acc": 0.9248
+      },
+      "mid": {
+        "std_mse": 0.273198,
+        "std_mae": 0.425311,
+        "raw_mae": 209.3092,
+        "dir_acc": 0.897
+      },
+      "far": {
+        "std_mse": 0.247003,
+        "std_mae": 0.393797,
+        "raw_mae": 193.7999,
+        "dir_acc": 0.9011
+      }
+    }
+  },
+  "config": {
+    "dataset": "electricity_H",
+    "channels": 1,
+    "period": 24,
+    "domain": "energy",
+    "freq": "H",
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "start_idx": 28051,
+    "k_init": 10,
+    "init_len": 537,
+    "seq_len": 336,
+    "pred_len": 192,
+    "eval_stride": 24,
+    "n_steps": 18,
+    "n_aug": 96,
+    "frontier_repeat": 4,
+    "seed": 42,
+    "kernel_size": 25,
+    "epochs": 25,
+    "batch_size": 64,
+    "lr": 0.005,
+    "weight_decay": 0.0001
+  }
+}

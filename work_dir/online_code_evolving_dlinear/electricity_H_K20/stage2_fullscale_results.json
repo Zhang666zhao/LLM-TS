@@ -1,0 +1,289 @@
+{
+  "group": "electricity_H_K20",
+  "dataset": "electricity_H",
+  "k_init": 20,
+  "n_target_synthetic": 30839,
+  "evolved_version": "v9a",
+  "stage1_visible_range": [
+    28051,
+    28950
+  ],
+  "test_region_start": 31252,
+  "models": {
+    "ColdStart_K_Baseline": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.522746,
+        "std_mae": 0.554002,
+        "raw_mae": 272.6421,
+        "raw_rmse": 355.8172,
+        "dir_acc": 0.8194,
+        "per_channel_std_mse": [
+          0.52275
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.6425,
+            "std_mae": 0.622823
+          },
+          "mid": {
+            "std_mse": 0.481737,
+            "std_mae": 0.526593
+          },
+          "far": {
+            "std_mse": 0.483374,
+            "std_mae": 0.533297
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 3285,
+        "std_mse": 0.509881,
+        "std_mae": 0.549461,
+        "raw_mae": 270.4073,
+        "raw_rmse": 351.4115,
+        "dir_acc": 0.8311,
+        "per_channel_std_mse": [
+          0.50988
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.628096,
+            "std_mae": 0.612108
+          },
+          "mid": {
+            "std_mse": 0.465967,
+            "std_mae": 0.525296
+          },
+          "far": {
+            "std_mse": 0.472731,
+            "std_mae": 0.53022
+          }
+        }
+      },
+      "n_train_real": 20,
+      "n_train_syn": 0,
+      "elapsed_sec": 15.74
+    },
+    "Stage1_Continuous_Baseline": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.274694,
+        "std_mae": 0.383663,
+        "raw_mae": 188.8128,
+        "raw_rmse": 257.9325,
+        "dir_acc": 0.8672,
+        "per_channel_std_mse": [
+          0.27469
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.152724,
+            "std_mae": 0.30198
+          },
+          "mid": {
+            "std_mse": 0.260573,
+            "std_mae": 0.365469
+          },
+          "far": {
+            "std_mse": 0.342739,
+            "std_mae": 0.433601
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 3285,
+        "std_mse": 0.255596,
+        "std_mae": 0.376623,
+        "raw_mae": 185.3481,
+        "raw_rmse": 248.8044,
+        "dir_acc": 0.8779,
+        "per_channel_std_mse": [
+          0.2556
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.159986,
+            "std_mae": 0.305658
+          },
+          "mid": {
+            "std_mse": 0.23435,
+            "std_mae": 0.359242
+          },
+          "far": {
+            "std_mse": 0.314023,
+            "std_mae": 0.420795
+          }
+        }
+      },
+      "n_train_real": 372,
+      "n_train_syn": 0,
+      "elapsed_sec": 1.18
+    },
+    "Agent_CodeEvo_FullScale_K": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.210489,
+        "std_mae": 0.341483,
+        "raw_mae": 168.0549,
+        "raw_rmse": 225.7857,
+        "dir_acc": 0.8785,
+        "per_channel_std_mse": [
+          0.21049
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.168673,
+            "std_mae": 0.317842
+          },
+          "mid": {
+            "std_mse": 0.226703,
+            "std_mae": 0.344951
+          },
+          "far": {
+            "std_mse": 0.223291,
+            "std_mae": 0.35157
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 3285,
+        "std_mse": 0.199315,
+        "std_mae": 0.33728,
+        "raw_mae": 165.9861,
+        "raw_rmse": 219.7108,
+        "dir_acc": 0.8877,
+        "per_channel_std_mse": [
+          0.19931
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.174172,
+            "std_mae": 0.32466
+          },
+          "mid": {
+            "std_mse": 0.204014,
+            "std_mae": 0.337047
+          },
+          "far": {
+            "std_mse": 0.209537,
+            "std_mae": 0.343706
+          }
+        }
+      },
+      "n_train_real": 20,
+      "n_train_syn": 30839,
+      "elapsed_sec": 32.65
+    },
+    "Agent_CodeEvo_FullScale_Stage1": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.181634,
+        "std_mae": 0.309754,
+        "raw_mae": 152.4397,
+        "raw_rmse": 209.7396,
+        "dir_acc": 0.8874,
+        "per_channel_std_mse": [
+          0.18163
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.137448,
+            "std_mae": 0.283468
+          },
+          "mid": {
+            "std_mse": 0.201355,
+            "std_mae": 0.315566
+          },
+          "far": {
+            "std_mse": 0.193867,
+            "std_mae": 0.319991
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 3285,
+        "std_mse": 0.168528,
+        "std_mae": 0.304289,
+        "raw_mae": 149.7502,
+        "raw_rmse": 202.0306,
+        "dir_acc": 0.897,
+        "per_channel_std_mse": [
+          0.16853
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.140255,
+            "std_mae": 0.288462
+          },
+          "mid": {
+            "std_mse": 0.176,
+            "std_mae": 0.306613
+          },
+          "far": {
+            "std_mse": 0.178928,
+            "std_mae": 0.31104
+          }
+        }
+      },
+      "n_train_real": 372,
+      "n_train_syn": 30839,
+      "elapsed_sec": 26.75
+    },
+    "Oracle_FullReal_5000": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.131962,
+        "std_mae": 0.241388,
+        "raw_mae": 118.7945,
+        "raw_rmse": 178.7748,
+        "dir_acc": 0.9058,
+        "per_channel_std_mse": [
+          0.13196
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.085161,
+            "std_mae": 0.21237
+          },
+          "mid": {
+            "std_mse": 0.156199,
+            "std_mae": 0.251289
+          },
+          "far": {
+            "std_mse": 0.143244,
+            "std_mae": 0.250946
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 3285,
+        "std_mse": 0.1195,
+        "std_mae": 0.236765,
+        "raw_mae": 116.5196,
+        "raw_rmse": 170.124,
+        "dir_acc": 0.9137,
+        "per_channel_std_mse": [
+          0.1195
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.085831,
+            "std_mae": 0.212121
+          },
+          "mid": {
+            "std_mse": 0.12727,
+            "std_mae": 0.239337
+          },
+          "far": {
+            "std_mse": 0.132449,
+            "std_mae": 0.247801
+          }
+        }
+      },
+      "n_train_real": 5000,
+      "n_train_syn": 0,
+      "elapsed_sec": 7.05
+    }
+  }
+}

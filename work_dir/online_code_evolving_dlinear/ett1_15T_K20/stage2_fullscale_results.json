@@ -1,0 +1,349 @@
+{
+  "group": "ett1_15T_K20",
+  "dataset": "ett1_15T",
+  "k_init": 20,
+  "n_target_synthetic": 44282,
+  "evolved_version": "v4",
+  "stage1_visible_range": [
+    40000,
+    40899
+  ],
+  "test_region_start": 44709,
+  "models": {
+    "ColdStart_K_Baseline": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 1.196499,
+        "std_mae": 0.847367,
+        "raw_mae": 3.1855,
+        "raw_rmse": 5.2622,
+        "dir_acc": 0.6784,
+        "per_channel_std_mse": [
+          1.26698,
+          1.15998,
+          1.33285,
+          0.67525,
+          1.25356,
+          1.59744,
+          1.08943
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 1.232935,
+            "std_mae": 0.860787
+          },
+          "mid": {
+            "std_mse": 1.599687,
+            "std_mae": 0.983674
+          },
+          "far": {
+            "std_mse": 0.976687,
+            "std_mae": 0.772504
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 4764,
+        "std_mse": 1.186771,
+        "std_mae": 0.841901,
+        "raw_mae": 3.155,
+        "raw_rmse": 5.214,
+        "dir_acc": 0.6738,
+        "per_channel_std_mse": [
+          1.2411,
+          1.1079,
+          1.31648,
+          0.62829,
+          1.2927,
+          1.65535,
+          1.06558
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 1.195411,
+            "std_mae": 0.840862
+          },
+          "mid": {
+            "std_mse": 1.550492,
+            "std_mae": 0.963008
+          },
+          "far": {
+            "std_mse": 1.000591,
+            "std_mae": 0.781868
+          }
+        }
+      },
+      "n_train_real": 20,
+      "n_train_syn": 0,
+      "elapsed_sec": 6.69
+    },
+    "Stage1_Continuous_Baseline": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.632943,
+        "std_mae": 0.614876,
+        "raw_mae": 2.2328,
+        "raw_rmse": 3.6902,
+        "dir_acc": 0.7235,
+        "per_channel_std_mse": [
+          0.62836,
+          0.5807,
+          0.66917,
+          0.35326,
+          0.77239,
+          0.92388,
+          0.50283
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.369333,
+            "std_mae": 0.446369
+          },
+          "mid": {
+            "std_mse": 0.59785,
+            "std_mae": 0.606944
+          },
+          "far": {
+            "std_mse": 0.782294,
+            "std_mae": 0.703095
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 4764,
+        "std_mse": 0.629048,
+        "std_mae": 0.614433,
+        "raw_mae": 2.2041,
+        "raw_rmse": 3.614,
+        "dir_acc": 0.7167,
+        "per_channel_std_mse": [
+          0.58776,
+          0.58345,
+          0.63237,
+          0.33883,
+          0.79059,
+          0.96082,
+          0.50951
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.360356,
+            "std_mae": 0.444722
+          },
+          "mid": {
+            "std_mse": 0.563581,
+            "std_mae": 0.593071
+          },
+          "far": {
+            "std_mse": 0.796127,
+            "std_mae": 0.70997
+          }
+        }
+      },
+      "n_train_real": 372,
+      "n_train_syn": 0,
+      "elapsed_sec": 2.46
+    },
+    "Agent_CodeEvo_FullScale_K": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.454318,
+        "std_mae": 0.491503,
+        "raw_mae": 1.9208,
+        "raw_rmse": 3.4775,
+        "dir_acc": 0.7568,
+        "per_channel_std_mse": [
+          0.70369,
+          0.36662,
+          0.69214,
+          0.28408,
+          0.71281,
+          0.27275,
+          0.14815
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.400832,
+            "std_mae": 0.448108
+          },
+          "mid": {
+            "std_mse": 0.449048,
+            "std_mae": 0.482897
+          },
+          "far": {
+            "std_mse": 0.483696,
+            "std_mae": 0.517503
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 4764,
+        "std_mse": 0.446114,
+        "std_mae": 0.490414,
+        "raw_mae": 1.8871,
+        "raw_rmse": 3.3665,
+        "dir_acc": 0.751,
+        "per_channel_std_mse": [
+          0.65089,
+          0.39131,
+          0.64116,
+          0.30301,
+          0.71222,
+          0.27287,
+          0.15134
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.391591,
+            "std_mae": 0.449773
+          },
+          "mid": {
+            "std_mse": 0.420947,
+            "std_mae": 0.472496
+          },
+          "far": {
+            "std_mse": 0.485959,
+            "std_mae": 0.519693
+          }
+        }
+      },
+      "n_train_real": 20,
+      "n_train_syn": 44282,
+      "elapsed_sec": 95.79
+    },
+    "Agent_CodeEvo_FullScale_Stage1": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.43966,
+        "std_mae": 0.4829,
+        "raw_mae": 1.8818,
+        "raw_rmse": 3.4136,
+        "dir_acc": 0.7605,
+        "per_channel_std_mse": [
+          0.6777,
+          0.35512,
+          0.66771,
+          0.27283,
+          0.69368,
+          0.26876,
+          0.14182
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.387158,
+            "std_mae": 0.439309
+          },
+          "mid": {
+            "std_mse": 0.443759,
+            "std_mae": 0.480004
+          },
+          "far": {
+            "std_mse": 0.463861,
+            "std_mae": 0.506142
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 4764,
+        "std_mse": 0.430569,
+        "std_mae": 0.480863,
+        "raw_mae": 1.8471,
+        "raw_rmse": 3.3068,
+        "dir_acc": 0.7561,
+        "per_channel_std_mse": [
+          0.62787,
+          0.37495,
+          0.61842,
+          0.28841,
+          0.68873,
+          0.26881,
+          0.14679
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.377816,
+            "std_mae": 0.441296
+          },
+          "mid": {
+            "std_mse": 0.410113,
+            "std_mae": 0.465318
+          },
+          "far": {
+            "std_mse": 0.467174,
+            "std_mae": 0.508419
+          }
+        }
+      },
+      "n_train_real": 372,
+      "n_train_syn": 44282,
+      "elapsed_sec": 98.59
+    },
+    "Oracle_FullReal_5000": {
+      "test_npy_100": {
+        "n_windows": 100,
+        "std_mse": 0.363856,
+        "std_mae": 0.421568,
+        "raw_mae": 1.5928,
+        "raw_rmse": 3.0474,
+        "dir_acc": 0.7844,
+        "per_channel_std_mse": [
+          0.53931,
+          0.33247,
+          0.53681,
+          0.25533,
+          0.54388,
+          0.23801,
+          0.10119
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.286862,
+            "std_mae": 0.359327
+          },
+          "mid": {
+            "std_mse": 0.352161,
+            "std_mae": 0.407271
+          },
+          "far": {
+            "std_mse": 0.4082,
+            "std_mae": 0.459838
+          }
+        }
+      },
+      "continuous_test_region": {
+        "n_windows": 4764,
+        "std_mse": 0.348048,
+        "std_mae": 0.415814,
+        "raw_mae": 1.552,
+        "raw_rmse": 2.9199,
+        "dir_acc": 0.7794,
+        "per_channel_std_mse": [
+          0.48778,
+          0.34503,
+          0.49201,
+          0.26751,
+          0.51928,
+          0.22767,
+          0.09706
+        ],
+        "buckets": {
+          "near": {
+            "std_mse": 0.265775,
+            "std_mae": 0.352939
+          },
+          "mid": {
+            "std_mse": 0.323259,
+            "std_mae": 0.394615
+          },
+          "far": {
+            "std_mse": 0.401579,
+            "std_mae": 0.45785
+          }
+        }
+      },
+      "n_train_real": 5000,
+      "n_train_syn": 0,
+      "elapsed_sec": 10.13
+    }
+  }
+}

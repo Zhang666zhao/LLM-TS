@@ -1,0 +1,335 @@
+{
+  "n_steps": 12,
+  "norm_scale": [
+    492.131859
+  ],
+  "overall": {
+    "count": 12,
+    "std_mse": 0.347122,
+    "std_mae": 0.454252,
+    "raw_mae": 223.5518,
+    "raw_rmse": 289.9498,
+    "raw_mse": 84070.8634,
+    "dir_acc": 0.8667,
+    "bias_std": -0.0943,
+    "buckets": {
+      "near": {
+        "std_mse": 0.255668,
+        "std_mae": 0.400006,
+        "raw_mae": 196.8557,
+        "dir_acc": 0.8767
+      },
+      "mid": {
+        "std_mse": 0.306523,
+        "std_mae": 0.440524,
+        "raw_mae": 216.7957,
+        "dir_acc": 0.8646
+      },
+      "far": {
+        "std_mse": 0.41315,
+        "std_mae": 0.488239,
+        "raw_mae": 240.2778,
+        "dir_acc": 0.8628
+      }
+    }
+  },
+  "phases": {
+    "early": {
+      "count": 4,
+      "std_mse": 0.545206,
+      "std_mae": 0.583456,
+      "raw_mae": 287.1376,
+      "raw_rmse": 363.3807,
+      "raw_mse": 132045.5289,
+      "dir_acc": 0.8112,
+      "bias_std": -0.2555,
+      "buckets": {
+        "near": {
+          "std_mse": 0.290274,
+          "std_mae": 0.418966,
+          "raw_mae": 206.1865,
+          "dir_acc": 0.8489
+        },
+        "mid": {
+          "std_mse": 0.505552,
+          "std_mae": 0.578072,
+          "raw_mae": 284.4878,
+          "dir_acc": 0.8073
+        },
+        "far": {
+          "std_mse": 0.692499,
+          "std_mae": 0.668394,
+          "raw_mae": 328.938,
+          "dir_acc": 0.7943
+        }
+      }
+    },
+    "mid": {
+      "count": 4,
+      "std_mse": 0.30351,
+      "std_mae": 0.432716,
+      "raw_mae": 212.9532,
+      "raw_rmse": 271.1241,
+      "raw_mse": 73508.2755,
+      "dir_acc": 0.8528,
+      "bias_std": -0.0286,
+      "buckets": {
+        "near": {
+          "std_mse": 0.189865,
+          "std_mae": 0.357804,
+          "raw_mae": 176.0866,
+          "dir_acc": 0.8698
+        },
+        "mid": {
+          "std_mse": 0.21846,
+          "std_mae": 0.387306,
+          "raw_mae": 190.6054,
+          "dir_acc": 0.8646
+        },
+        "far": {
+          "std_mse": 0.402858,
+          "std_mae": 0.492877,
+          "raw_mae": 242.5605,
+          "dir_acc": 0.8385
+        }
+      }
+    },
+    "late": {
+      "count": 4,
+      "std_mse": 0.192651,
+      "std_mae": 0.346583,
+      "raw_mae": 170.5645,
+      "raw_rmse": 216.0064,
+      "raw_mse": 46658.7858,
+      "dir_acc": 0.9362,
+      "bias_std": 0.0014,
+      "buckets": {
+        "near": {
+          "std_mse": 0.286864,
+          "std_mae": 0.423248,
+          "raw_mae": 208.2939,
+          "dir_acc": 0.9115
+        },
+        "mid": {
+          "std_mse": 0.195556,
+          "std_mae": 0.356193,
+          "raw_mae": 175.2938,
+          "dir_acc": 0.9219
+        },
+        "far": {
+          "std_mse": 0.144092,
+          "std_mae": 0.303445,
+          "raw_mae": 149.335,
+          "dir_acc": 0.9558
+        }
+      }
+    }
+  },
+  "evolution_summary": {
+    "accepted_versions": [
+      "v0",
+      "v1a",
+      "v6b",
+      "v9a"
+    ],
+    "n_accepted": 3,
+    "final_selected_version": "v9a",
+    "final_causal_backtest_scores": {
+      "v0": 0.914042,
+      "v1a": 0.911683,
+      "v6b": 0.253281,
+      "v9a": 0.213665
+    },
+    "archive": [
+      {
+        "step": 1,
+        "candidate_id": "v1a",
+        "mode": "refine",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 1.270488,
+        "cand_fitness": 0.383079,
+        "hypothesis": "Generate windows from a smooth, phase-randomized stochastic process that preserves the real ACF/spectral structure (via spectral synthesis / phase randomization of the detrended history) plus a slowly-varying baseline drawn from the observe",
+        "error": null
+      },
+      {
+        "step": 1,
+        "candidate_id": "v1b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 1.270488,
+        "cand_fitness": 2.312641,
+        "hypothesis": "Generate each window from scratch as a continuous stochastic process — a random-walk-integrated level plus a phase-randomized multi-harmonic seasonal component (periods p1, p2 and harmonics) plus AR(1)-like smooth noise — so x and y share i",
+        "error": null
+      },
+      {
+        "step": 2,
+        "candidate_id": "v2a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.31152,
+        "cand_fitness": 0.393078,
+        "hypothesis": "Instead of phase-randomizing the whole spectrum, decompose history into a phase-locked multi-harmonic seasonal template (periods p1, p2 with their true harmonics and phases estimated from history) plus a smooth AR(1)-driven baseline and a s",
+        "error": null
+      },
+      {
+        "step": 2,
+        "candidate_id": "v2b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.31152,
+        "cand_fitness": 0.714934,
+        "hypothesis": "Instead of phase-randomizing the FFT (which destroys seasonal phase structure), build each window as an explicit additive model — a smooth random-walk baseline + a coherent multi-harmonic seasonal component whose fundamental periods are p1 ",
+        "error": null
+      },
+      {
+        "step": 3,
+        "candidate_id": "v3",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.497524,
+        "cand_fitness": 0.515929,
+        "hypothesis": "Build each window as a coherent additive model — a phase-locked multi-harmonic seasonal template (fundamentals p1, p2 plus their true harmonics with phases estimated from history) + a smooth AR(1)-driven baseline + a short-memory AR(1) resi",
+        "error": null
+      },
+      {
+        "step": 4,
+        "candidate_id": "v4a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.552244,
+        "cand_fitness": 0.963791,
+        "hypothesis": "Replace phase-randomization with a phase-locked multi-harmonic seasonal template (fundamentals p1, p2 plus their true harmonics with phases estimated from history) combined with a smooth AR(1)-driven baseline and a short-memory AR(1) residu",
+        "error": null
+      },
+      {
+        "step": 4,
+        "candidate_id": "v4b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.552244,
+        "cand_fitness": 1.255247,
+        "hypothesis": "Instead of phase-randomizing the spectrum, build each window as a coherent additive process anchored to the real seasonal template — a phase-locked multi-harmonic seasonal component (fundamentals p1, p2 with harmonics and phases estimated f",
+        "error": null
+      },
+      {
+        "step": 5,
+        "candidate_id": "v5a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.697387,
+        "cand_fitness": 2.094256,
+        "hypothesis": "Replace global phase randomization with a phase-locked multi-harmonic seasonal template (fundamentals p1, p2 plus their true harmonics/phases estimated from history) combined with a smooth AR(1)-driven baseline whose variance matches the re",
+        "error": null
+      },
+      {
+        "step": 5,
+        "candidate_id": "v5b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.697387,
+        "cand_fitness": 0.973622,
+        "hypothesis": "Replace spectral synthesis with a **coherent phase-locked seasonal template** (fundamentals p1, p2 with their dominant harmonics and phases estimated from history) plus a **smooth low-order AR(1)-driven baseline** and a **short-memory AR(1)",
+        "error": null
+      },
+      {
+        "step": 6,
+        "candidate_id": "v6a",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.870155,
+        "cand_fitness": 0.856153,
+        "hypothesis": "Build each window as a coherent, phase-locked additive process — a multi-harmonic seasonal template (fundamentals p1, p2 with true harmonics/phases estimated from history) plus a smooth low-frequency baseline and short-memory AR(1) residual",
+        "error": null
+      },
+      {
+        "step": 6,
+        "candidate_id": "v6b",
+        "mode": "explore",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 0.870155,
+        "cand_fitness": 0.233121,
+        "hypothesis": "Build windows as a coherent additive process anchored to the real seasonal template — a phase-locked multi-harmonic seasonal component (fundamentals p1, p2 with harmonics and phases estimated from history) plus a smooth low-variance AR(1)-d",
+        "error": null
+      },
+      {
+        "step": 7,
+        "candidate_id": "v7",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.244593,
+        "cand_fitness": 0.606915,
+        "hypothesis": "Reduce over-persistence by (1) using a *per-window random phase* on each harmonic independently (not a single global shift) so windows are phase-diverse rather than phase-locked, (2) shrinking the slow AR(1) baseline amplitude and adding a ",
+        "error": null
+      },
+      {
+        "step": 8,
+        "candidate_id": "v8",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.259865,
+        "cand_fitness": 0.372264,
+        "hypothesis": "Replace the single phase-shift with per-harmonic independent random phases (phase-diverse but shape-coherent), shorten baseline memory (smaller phi) and boost the short-memory residual to match real ac1≈0.86, while keeping the seasonal temp",
+        "error": null
+      },
+      {
+        "step": 9,
+        "candidate_id": "v9a",
+        "mode": "refine",
+        "status": "ACCEPTED",
+        "incumbent_fitness": 0.249519,
+        "cand_fitness": 0.20943,
+        "hypothesis": "Replace the single global phase-shift with per-harmonic independent random phases (phase-diverse but shape-coherent), shorten baseline memory (smaller phi) and boost the short-memory residual to match real ac1≈0.86, while keeping the season",
+        "error": null
+      },
+      {
+        "step": 9,
+        "candidate_id": "v9b",
+        "mode": "explore",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.249519,
+        "cand_fitness": 0.592012,
+        "hypothesis": "Replace the phase-locked template + slow AR(1) baseline with a **spectral-synthesis (random-phase Fourier) process** whose power spectrum is estimated directly from the detrended history, so each window is a phase-diverse, shape-realistic s",
+        "error": null
+      },
+      {
+        "step": 10,
+        "candidate_id": "v10",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.216481,
+        "cand_fitness": 1.148414,
+        "hypothesis": "Replace the AR(1) residual with a proper spectral-synthesis residual whose power spectrum is estimated from the detrended history (preserving the real PSD shape and ac1≈0.86), keep the seasonal template phase-coherent across p1/p2 harmonics",
+        "error": null
+      },
+      {
+        "step": 11,
+        "candidate_id": "v11",
+        "mode": "refine",
+        "status": "REJECTED",
+        "incumbent_fitness": 0.213665,
+        "cand_fitness": 0.571048,
+        "hypothesis": "Replace the double-AR(1) residual stack with a single spectral-synthesis residual whose power spectrum is estimated directly from the detrended real history (preserving real ac1≈0.86 and PSD shape), while keeping the phase-locked multi-harm",
+        "error": null
+      }
+    ]
+  },
+  "config": {
+    "dataset": "electricity_H",
+    "channels": 1,
+    "p1": 24,
+    "p2": 168,
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "start_idx": 28051,
+    "test_region_start": 31252,
+    "k_init": 20,
+    "init_len": 547,
+    "seq_len": 336,
+    "pred_len": 192,
+    "eval_stride": 32,
+    "n_steps": 12,
+    "n_syn_online": 5000,
+    "n_val_syn": 2500,
+    "seed": 42
+  }
+}

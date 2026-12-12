@@ -1,0 +1,145 @@
+{
+  "n_steps": 12,
+  "norm_scale": [
+    492.131859
+  ],
+  "overall": {
+    "count": 12,
+    "std_mse": 0.314978,
+    "std_mae": 0.446943,
+    "raw_mae": 219.9547,
+    "raw_rmse": 276.1987,
+    "raw_mse": 76285.6977,
+    "dir_acc": 0.839,
+    "bias_std": -0.2569,
+    "buckets": {
+      "near": {
+        "std_mse": 0.288568,
+        "std_mae": 0.42797,
+        "raw_mae": 210.6175,
+        "dir_acc": 0.8195
+      },
+      "mid": {
+        "std_mse": 0.320282,
+        "std_mae": 0.451648,
+        "raw_mae": 222.2705,
+        "dir_acc": 0.8524
+      },
+      "far": {
+        "std_mse": 0.325531,
+        "std_mae": 0.454076,
+        "raw_mae": 223.4654,
+        "dir_acc": 0.842
+      }
+    }
+  },
+  "phases": {
+    "early": {
+      "count": 4,
+      "std_mse": 0.319536,
+      "std_mae": 0.454026,
+      "raw_mae": 223.4408,
+      "raw_rmse": 278.19,
+      "raw_mse": 77389.6704,
+      "dir_acc": 0.8164,
+      "bias_std": -0.1638,
+      "buckets": {
+        "near": {
+          "std_mse": 0.325901,
+          "std_mae": 0.448684,
+          "raw_mae": 220.8119,
+          "dir_acc": 0.8125
+        },
+        "mid": {
+          "std_mse": 0.235873,
+          "std_mae": 0.3897,
+          "raw_mae": 191.7837,
+          "dir_acc": 0.8281
+        },
+        "far": {
+          "std_mse": 0.358185,
+          "std_mae": 0.48886,
+          "raw_mae": 240.5837,
+          "dir_acc": 0.8125
+        }
+      }
+    },
+    "mid": {
+      "count": 4,
+      "std_mse": 0.312733,
+      "std_mae": 0.441934,
+      "raw_mae": 217.4898,
+      "raw_rmse": 275.2127,
+      "raw_mse": 75742.0069,
+      "dir_acc": 0.8411,
+      "bias_std": -0.3114,
+      "buckets": {
+        "near": {
+          "std_mse": 0.199986,
+          "std_mae": 0.37506,
+          "raw_mae": 184.5792,
+          "dir_acc": 0.8334
+        },
+        "mid": {
+          "std_mse": 0.37375,
+          "std_mae": 0.475187,
+          "raw_mae": 233.8548,
+          "dir_acc": 0.8489
+        },
+        "far": {
+          "std_mse": 0.338598,
+          "std_mae": 0.458744,
+          "raw_mae": 225.7627,
+          "dir_acc": 0.8412
+        }
+      }
+    },
+    "late": {
+      "count": 4,
+      "std_mse": 0.312665,
+      "std_mae": 0.444868,
+      "raw_mae": 218.9335,
+      "raw_rmse": 275.1825,
+      "raw_mse": 75725.4158,
+      "dir_acc": 0.8594,
+      "bias_std": -0.2956,
+      "buckets": {
+        "near": {
+          "std_mse": 0.339815,
+          "std_mae": 0.460164,
+          "raw_mae": 226.4615,
+          "dir_acc": 0.8125
+        },
+        "mid": {
+          "std_mse": 0.351224,
+          "std_mae": 0.490057,
+          "raw_mae": 241.1729,
+          "dir_acc": 0.8802
+        },
+        "far": {
+          "std_mse": 0.279809,
+          "std_mae": 0.414624,
+          "raw_mae": 204.0498,
+          "dir_acc": 0.8724
+        }
+      }
+    }
+  },
+  "config": {
+    "dataset": "electricity_H",
+    "channels": 1,
+    "p1": 24,
+    "p2": 168,
+    "domain": "energy",
+    "freq": "H",
+    "start_idx": 28051,
+    "test_region_start": 31252,
+    "k_init": 10,
+    "init_len": 537,
+    "seq_len": 336,
+    "pred_len": 192,
+    "eval_stride": 32,
+    "n_steps": 12,
+    "seed": 42
+  }
+}
